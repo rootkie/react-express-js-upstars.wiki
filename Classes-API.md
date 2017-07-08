@@ -69,23 +69,9 @@ token     | true    | Obtained from login or register.
 id        | true    | The id of the class you are querying
 
 
-## Add or Edit Class
-> Sample Response
 
-```json
-{
-  "status": "success",
-  "class": {
-    "_id": "590f2bd0d561f5261220b882",
-    "className": "asjfiasj",
-    "updatedAt": "2017-05-10T15:11:26.849Z",
-    "description": "bbbbbbc",
-    "__v": 48,
-    "createdAt": "2017-05-07T14:14:40.810Z",
-    "students": []
-  }
-}
-```
+## Add or Edit Class
+
 This end point allows you to add or edit a class description. Just populate the required fields. If you do not wish to change any field, do not include it in your json request. If you want to clear a field, makes the value of the field "" instead of null.
 
 ### HTTP Request
@@ -165,4 +151,31 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 
 ## Assign External Personnel To Class
 
+This end point allows you to create or edit an existing external personnel and adding them to a class.
+
+### HTTP Request
+`POST http://localhost:3000/api/admin/assignExternalPersonnelToClass`
+
+Parameter  | Required | Description
+---------  | -------  | -----------
+token      | true     | Obtained from login or register.
+classId    | true     | The _id of the class.
+name       | true     | The name of the external personnel
+nric       | true     | The NRIC of the external personnel. It has to be unique.
+organisation| false   | The organisation the person represent.
+relationTo | false    | Student or Volunteer or ""
+nameOfRelatedPersonnel| false | The name of the person that is related to the external personnel
+
+
 ## Remove External Personnel From Class
+
+This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
+
+### HTTP Request
+`POST http://localhost:3000/api/admin/removeExternalPersonnelFromClass`
+
+Parameter  | Required | Description
+---------  | -------  | -----------
+token      | true     | Obtained from login or register.
+classId    | true     | The _id of the class.
+externalId | true     | The _id of the external personnel (NOT NRIC)
