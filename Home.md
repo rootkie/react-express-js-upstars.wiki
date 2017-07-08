@@ -5,7 +5,7 @@
 + Controllers
     + Attendance
     + Authentication
-    + Class
+    + [Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API)
     + Statistics
     + Student
     + User
