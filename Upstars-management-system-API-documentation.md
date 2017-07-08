@@ -1,6 +1,4 @@
-# Upstars management system API documentation
-
-## Table of contents
+# Table of contents
 
 + Controllers
     + Attendance
