@@ -85,7 +85,7 @@ className  | true     | The name of the class. If the class name exists, you wou
 classType  | true     | It can be "Tuition" or "Enrichment".
 venue      | true     | Just a string to describe the place where lessons take place
 dayAndTime | true     | Just a string to indicate the schedule of lessons
-startDate  | true     | The first day of lesson. Please enter in the format of DD/MM/YYYY. e.g 16/02/2017
+startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
 
 
 
