@@ -315,3 +315,30 @@ Parameter | Required | Description
 --------- | ------- | -----------
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the user
+
+## Edit user particulars
+
+This endpoint allows user to edit his/her own particulars. Admin is able to edit particulars of all the users
+
+### HTTP Request
+`POST http://localhost:3000/api/admin/editUserParticulars`
+
+### Query Parameters
+
+Refer to schema above and remember your token
+
+
+## Change Password
+
+This endpoint allows user to change his/her own password.
+
+### HTTP Request
+`POST http://localhost:3000/api/admin/changepassword`
+
+### Query Parameters
+Parameter | Required | Description
+--------- | ------- | -----------
+token     | true    | Obtained from login or register. Place in x-access-token header
+userId    | true    | _id of the user
+oldPassword| true   | The old password of the user to authenticate the user
+newPassword| true   | The new password to be set for the user
