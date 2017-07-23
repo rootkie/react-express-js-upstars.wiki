@@ -5,7 +5,7 @@ Here holds the endpoints that are exclusive to admin
 Admin is allowed to change password of any user. This can be used as a way to reset user's password
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/adminChangePassword`
+`POST http://localhost:3000/api/admin/changePassword`
 
 ### Query Parameter
 Parameter | Required | Description
@@ -19,7 +19,7 @@ newPassword | true  | the new password for the user
 This endpoint allows the admin to change the status of a user from Pending to active and set their roles as [Superadmin, Admin, Mentor, Supervisor, Volunteer, Adhoc]
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/changeUserStatusAndPermissions`
+`POST http://localhost:3000/api/admin/userStatusPermissions`
 
 ### Query Parameter
 Parameter | Required | Description
