@@ -47,7 +47,7 @@ token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
 This end point retrieves all classes with all information and the newly created classes are the top entries.
 
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getClasses`
+`GET http://localhost:3000/api/class`
 ### Query Parameters
 Parameter | Required | Description
 --------- | ------- | -----------
@@ -58,9 +58,9 @@ token     | true    | Obtained from login or register.
 ## Get Class by ID
 This end point allows you get the information on a single class by id
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getClass/:id`
+`GET http://localhost:3000/api/class/:id`
 Example:
-`GET http://localhost:3000/api/admin/getClass/5e0c1271185c3ea1cdd425b65`
+`GET http://localhost:3000/api/class/5e0c1271185c3ea1cdd425b65`
 
 ### Query Parameters
 Parameter | Required | Description
@@ -70,12 +70,12 @@ id        | true    | The id of the class you are querying
 
 
 
-## Add or Edit Class
+## Add Class
 
-This end point allows you to add or edit a class description. Just populate the required fields. If you do not wish to change any field, do not include it in your json request. If you want to clear a field, makes the value of the field "" instead of null.
+This end point allows you to add a class. The className and dayAndTime has to be unique.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/addEditClass`
+`POST http://localhost:3000/api/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -87,14 +87,30 @@ venue      | true     | Just a string to describe the place where lessons take p
 dayAndTime | true     | Just a string to indicate the schedule of lessons
 startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
 
+## Edit Class
 
+This end point allows you to edit anything about a class.
+
+### HTTP Request
+`PUT http://localhost:3000/api/class`
+
+### Query Parameters
+Parameter  | Required | Description
+---------  | -------  | -----------
+token      | true     | Obtained from login or register.
+classId    | true     | _id of the class you are trying to edit
+className  | true     | The name of the class. If the class name exists, you would be updating the class. If the class name does not exist, you would create a new class.
+classType  | true     | It can be "Tuition" or "Enrichment".
+venue      | true     | Just a string to describe the place where lessons take place
+dayAndTime | true     | Just a string to indicate the schedule of lessons
+startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
 
 ## Add Student To Class
 
 This end point allows you to add multiple or a single student to a single class.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/addStudentsToClass`
+`POST http://localhost:3000/api/students/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -110,7 +126,7 @@ studentIds | true     | an array of ids of students. E.g. ["studentid1","student
 This end point allows you to delete students from a class
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/deleteStudentsFromClass`
+`DELETE http://localhost:3000/api/students/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -124,7 +140,7 @@ studentIds  | true    | an array of ids of students. E.g. ["studentid1","student
 This end point allows you to add users to a single class.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/addUsersToClass`
+`POST http://localhost:3000/api/users/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -140,7 +156,7 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 This end point allows you to delete users from a class
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/deleteUsersFromClass`
+`DELETE http://localhost:3000/api/users/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -154,7 +170,7 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 This end point allows you to create or edit an existing external personnel and adding them to a class.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/assignExternalPersonnelToClass`
+`POST http://localhost:3000/api/external/class`
 
 Parameter  | Required | Description
 ---------  | -------  | -----------
@@ -172,7 +188,7 @@ nameOfRelatedPersonnel| false | The name of the person that is related to the ex
 This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/removeExternalPersonnelFromClass`
+`DELETE http://localhost:3000/api/external/class`
 
 Parameter  | Required | Description
 ---------  | -------  | -----------
