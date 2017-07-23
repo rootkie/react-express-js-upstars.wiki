@@ -200,7 +200,7 @@ const StudentSchema = new Schema({
 This is to display all information of students.
 
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getStudents`
+`GET http://localhost:3000/api/students`
 
 ### Query Parameters
 Parameter | Required | Description
@@ -213,7 +213,7 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student.
 
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getStudent/:id`
+`GET http://localhost:3000/api/students/:id`
 
 ### Query Parameters
 Parameter | Required | Description
@@ -221,6 +221,16 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the student
 
+## Add student particulars
+
+This endpoint allows create student document.
+
+### HTTP Request
+`POST http://localhost:3000/api/students`
+
+### Query Parameters
+
+Refer to schema above and remember your token
 
 
 ## Edit student particulars
@@ -228,8 +238,23 @@ id        | true    | _id of the student
 This endpoint allows create and edit of student document.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/addEditStudent`
+`PUT http://localhost:3000/api/students`
 
 ### Query Parameters
 
-Refer to schema above and remember your token
+Refer to schema above and studentId and token.
+
+
+## Delete student
+
+This endpoint permanently remove a student document
+
+### HTTP Request
+`DELETE http://localhost:3000/api/students`
+
+### Query Parameters
+
+Parameter  | Required | Description
+---------  | -------  | -----------
+token      | true     | Obtained from login or register.
+studentId  | true     | The _id of the student document.
