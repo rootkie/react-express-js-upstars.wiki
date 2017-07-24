@@ -230,8 +230,68 @@ This endpoint allows create student document.
 
 ### Query Parameters
 
-Refer to schema above and remember your token
-
+The full complete student model in JSON:
+```
+{
+	"profile": {
+		"name": "StudentWhoStudyHard",
+		"icNumber": "S9999995A",
+		"contactNumber": 123,
+		"dob": 12131212,
+		"address": "Blk 999",
+		"gender": "F",
+		"nationality": "SG",
+		"schoolType": "Primary",
+		"schoolName": "HCI"
+	},
+	"father": {
+		"name": "Father1",
+		"icNumber": "S8888888C",
+		"nationality": "SG",
+		"contactNumber": 92292292,
+		"email": "father@email.com",
+		"occupation": "Manager",
+		"income": 5500
+	},
+	"mother": {
+		"name": "Mother1",
+		"icNumber": "S2888888C",
+		"nationality": "SG",
+		"contactNumber": 93292292,
+		"email": "mother@email.com",
+		"occupation": "Housewife",
+		"income": 0
+	},
+	"otherFamily": [{
+		"name": "Sister1",
+		"relationship": "Sister",
+		"age": 12
+	}],
+	"misc": {
+		"fas": ["MOE"],
+		"tuition": ["CDAC"],
+		"academicInfo": [{
+			"year": 2016,
+			"term": 1,
+			"english": "90",
+			"math": "90",
+			"science": "90",
+			"motherTongue": "90",
+			"overall": "360"
+		}]
+		
+	},
+	"admin": {
+		"adminNotes": "Yeah, passed the interview well. Industrious, ingenious and capable student",
+		"interviewDate": 20170707,
+		"interviewNotes": "Yeah that girl is good!",
+		"commencementDate": 20170707,
+		"exitDate": 20190101,
+		"exitReason": ""
+	}
+}
+```
+ - Note: Only profile object is compulsory. The rest are optional. Admin is only limited (by backend) when a token that has admin rights is provided.
 
 ## Edit student particulars
 
