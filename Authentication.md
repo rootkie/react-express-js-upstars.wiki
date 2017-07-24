@@ -7,7 +7,7 @@
   "token": "eyJhbGciO...(truncated)",
   "user": {
     "_id": "593aade537b3456c90e510e8",
-    "name": "YuujinA"
+    "name": "YuujinA",
     "roles": [
       "Tutor"
     ],
