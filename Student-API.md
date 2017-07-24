@@ -237,7 +237,7 @@ The full complete student model in JSON:
 		"name": "StudentWhoStudyHard",
 		"icNumber": "S9999995A",
 		"contactNumber": 123,
-		"dob": 12131212,
+		"dob": 19990707,
 		"address": "Blk 999",
 		"gender": "F",
 		"nationality": "SG",
