@@ -294,7 +294,7 @@ const UserSchema = new Schema({
 This is to display all information of users that the user has permission to view
 
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getAllUsers`
+`GET http://localhost:3000/api/users`
 
 ### Query Parameters
 Parameter | Required | Description
@@ -308,7 +308,7 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user.
 
 ### HTTP Request
-`GET http://localhost:3000/api/admin/getUser/:id`
+`GET http://localhost:3000/api/users/:id`
 
 ### Query Parameters
 Parameter | Required | Description
@@ -318,10 +318,10 @@ id        | true    | _id of the user
 
 ## Edit user particulars
 
-This endpoint allows user to edit his/her own particulars. Admin is able to edit particulars of all the users
+This endpoint allows user to edit his/her own particulars after registration. Admin is able to edit particulars of all the users
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/editUserParticulars`
+`POST http://localhost:3000/api/users`
 
 ### Query Parameters
 
@@ -333,7 +333,7 @@ Refer to schema above and remember your token
 This endpoint allows user to change his/her own password.
 
 ### HTTP Request
-`POST http://localhost:3000/api/admin/changepassword`
+`POST http://localhost:3000/api/users/changePassword`
 
 ### Query Parameters
 Parameter | Required | Description
