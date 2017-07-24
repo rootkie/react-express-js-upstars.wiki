@@ -74,6 +74,17 @@ id        | true    | The id of the class you are querying
 
 This end point allows you to add a class. The className and dayAndTime has to be unique.
 
+### Sample Input
+```json
+{
+    "className":"an awesome new class2",
+    "classType":"Enrichment",
+    "venue":"somewhere",
+    "dayAndTime":"wednesday",
+    "startDate":"20170708"
+}
+```
+
 ### HTTP Request
 `POST http://localhost:3000/api/class`
 
@@ -90,6 +101,18 @@ startDate  | true     | The first day of lesson. Please enter in the format of Y
 ## Edit Class
 
 This end point allows you to edit anything about a class.
+
+### Sample Input
+```json
+{
+    "classId":"596c7193f9801c5ea3582dd5",
+    "className":"an awesome new class2",
+    "classType":"Enrichment",
+    "venue":"somewhere",
+    "dayAndTime":"wednesday",
+    "startDate":"20170708"
+}
+```
 
 ### HTTP Request
 `PUT http://localhost:3000/api/class`
@@ -109,6 +132,15 @@ startDate  | true     | The first day of lesson. Please enter in the format of Y
 
 This end point allows you to add multiple or a single student to a single class.
 
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "studentIds": ["591062e9edea5d1ce9fef38d","596cc65b31d23ba8ca74ed5c"]
+}
+```
+
 ### HTTP Request
 `POST http://localhost:3000/api/students/class`
 
@@ -125,6 +157,15 @@ studentIds | true     | an array of ids of students. E.g. ["studentid1","student
 
 This end point allows you to delete students from a class
 
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "studentIds": ["591062e9edea5d1ce9fef38d","596cc65b31d23ba8ca74ed5c"]
+}
+```
+
 ### HTTP Request
 `DELETE http://localhost:3000/api/students/class`
 
@@ -138,6 +179,15 @@ studentIds  | true    | an array of ids of students. E.g. ["studentid1","student
 ## Add Users/Tutors To Class
 
 This end point allows you to add users to a single class.
+
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "userIds": ["596cd142274ebd6d526bd664","596ccd390d32ad690af845c9"]
+}
+```
 
 ### HTTP Request
 `POST http://localhost:3000/api/users/class`
@@ -155,6 +205,15 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 
 This end point allows you to delete users from a class
 
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "userIds": ["596cd142274ebd6d526bd664","596ccd390d32ad690af845c9"]
+}
+```
+
 ### HTTP Request
 `DELETE http://localhost:3000/api/users/class`
 
@@ -169,6 +228,18 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 
 This end point allows you to create or edit an existing external personnel and adding them to a class.
 
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "name":"jon snow",
+    "nric":"s0987654334567G",
+    "organisation":"night watch",
+    "nameOfRelatedPersonnel":"sansa stark",
+    "relationTo":"Student"
+}
+```
 ### HTTP Request
 `POST http://localhost:3000/api/external/class`
 
@@ -186,6 +257,15 @@ nameOfRelatedPersonnel| false | The name of the person that is related to the ex
 ## Remove External Personnel From Class
 
 This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
+
+### Sample Input
+
+```json
+{
+    "classId":"59098787aa54171143d3f3ae",
+    "externalId":"596d892031d23ba8ca74f3a7"
+}
+```
 
 ### HTTP Request
 `DELETE http://localhost:3000/api/external/class`
