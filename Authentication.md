@@ -7,10 +7,8 @@
   "token": "eyJhbGciO...(truncated)",
   "user": {
     "_id": "593aade537b3456c90e510e8",
-    "profile": {
-      "name": "aaaaa"
-    },
-    "role": [
+    "name": "YuujinA"
+    "roles": [
       "Tutor"
     ],
     "email": "aaa@aaa.com"
