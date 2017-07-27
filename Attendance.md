@@ -5,7 +5,7 @@ API: POST `api/attendance`
 Sample Input:
 ```
 {
-   "date":"20170111",
+   "date":"2017-01-01T00:00:00.000Z",
    "hours":0,
    "classId":"59662a143a8dff1add4e9ae1",
    "users":[{
