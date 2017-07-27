@@ -320,6 +320,29 @@ id        | true    | _id of the user
 
 This endpoint allows user to edit his/her own particulars after registration. Admin is able to edit particulars of all the users
 
+### Sample Input
+
+```json
+{
+  "userId": "596ccd390d32ad690af845ca",
+  "preferredTimeSlot": [
+    "nil"
+  ],
+  "profile": {
+    "name": "dude",
+    "gender": "M",
+    "dob": "2017-01-01T00:00:00.000Z",
+    "nationality": "SG",
+    "nric": "S1102s",
+    "address": "Blk #131-011",
+    "postalCode": 122222,
+    "homephone": 12345,
+    "handphone": 123,
+    "schoolName": "HCI"
+  }
+}
+```
+
 ### HTTP Request
 `POST http://localhost:3000/api/users`
 
