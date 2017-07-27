@@ -110,7 +110,7 @@ This end point allows you to edit anything about a class.
     "classType":"Enrichment",
     "venue":"somewhere",
     "dayAndTime":"wednesday",
-    "startDate":"20170708"
+    "startDate":"2017-01-01T00:00:00.000Z"
 }
 ```
 
@@ -126,7 +126,7 @@ className  | true     | The name of the class. If the class name exists, you wou
 classType  | true     | It can be "Tuition" or "Enrichment".
 venue      | true     | Just a string to describe the place where lessons take place
 dayAndTime | true     | Just a string to indicate the schedule of lessons
-startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
+startDate  | true     | The first day of lesson. Please enter in ISODATE format.
 
 ## Add Student To Class
 
