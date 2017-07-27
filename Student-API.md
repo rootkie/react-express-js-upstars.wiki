@@ -237,7 +237,7 @@ The full complete student model in JSON:
 		"name": "StudentWhoStudyHard",
 		"icNumber": "S9999995A",
 		"contactNumber": 123,
-		"dob": 19990707,
+		"dob": "2017-01-01T00:00:00.000Z",
 		"address": "Blk 999",
 		"gender": "F",
 		"nationality": "SG",
@@ -283,10 +283,10 @@ The full complete student model in JSON:
 	},
 	"admin": {
 		"adminNotes": "Yeah, passed the interview well. Industrious, ingenious and capable student",
-		"interviewDate": 20170707,
+		"interviewDate": "2017-01-01T00:00:00.000Z",
 		"interviewNotes": "Yeah that girl is good!",
-		"commencementDate": 20170707,
-		"exitDate": 20190101,
+		"commencementDate": "2017-01-01T00:00:00.000Z",
+		"exitDate": "2017-01-01T00:00:00.000Z",
 		"exitReason": ""
 	}
 }
