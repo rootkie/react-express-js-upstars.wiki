@@ -78,10 +78,10 @@ This end point allows you to add a class. The className and dayAndTime has to be
 ```json
 {
     "className":"an awesome new class2",
-    "classType":"Enrichment",
+    "classType":"Tuition",
     "venue":"somewhere",
     "dayAndTime":"wednesday",
-    "startDate":"20170708"
+    "startDate":"2017-07-03T16:00:00.000Z"
 }
 ```
 
