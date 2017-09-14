@@ -61,3 +61,20 @@ Parameter | Required | Description
 email     | true    | Used to login to the system
 password  | true    | Used to login to the system
 
+## Token check
+
+This endpoint is just to check the authenticity of the token.
+
+> Sample response:
+
+```json
+{
+  "auth": false
+}
+```
+
+### HTTP Request
+`GET http://localhost:3000/api/check`
+
+### Query Parameters
+Set header **x-access-token** value with the token you want to check.
