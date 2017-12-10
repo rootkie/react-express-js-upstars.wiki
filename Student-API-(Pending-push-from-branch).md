@@ -31,7 +31,7 @@ const StudentSchema = new Schema({
     gender: {
       type: String,
       required: true,
-      enum: ['M', 'F'],
+      enum: ['M', 'F']
     },
 
     nationality: {
@@ -113,7 +113,7 @@ const StudentSchema = new Schema({
       type: Number
     }
   }],
-  
+
   misc: {
     fas: [{
       type: String,
@@ -121,7 +121,7 @@ const StudentSchema = new Schema({
       default: ['None']
     }],
 
-    fsc:{
+    fsc: {
       type: String
     },
 
@@ -162,7 +162,6 @@ const StudentSchema = new Schema({
     ref: 'Class'
   }],
 
-
   admin: {
     interviewDate: {
       type: Date
@@ -186,18 +185,20 @@ const StudentSchema = new Schema({
 
   status: {
     type: String,
-    default: 'Active'
+    default: 'Active',
+    required: true
   }
 
 }, {
   timestamps: true,
   minimize: false
 })
+
 ```
 
 ## Get students
 
-This is to display all information of students.
+This is to display all information of students. The students must have status `'Active'` and not `Deleted` or `Suspended`
 
 ### HTTP Request
 `GET http://localhost:3000/api/students`
@@ -210,7 +211,7 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 
 ## Get single student
 
-This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student.
+This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
 
 ### HTTP Request
 `GET http://localhost:3000/api/students/:id`
@@ -291,7 +292,7 @@ The full complete student model in JSON:
 	}
 }
 ```
- - Note: Only profile object is compulsory. The rest are optional. Admin is only limited (by backend) when a token that has admin rights is provided.
+ - Note: Only profile object is compulsory. The rest are optional. Admin field is only allowed (by back-end) when a token that has admin rights is provided (or simply ignored during an instance of insufficient rights)
 
 ## Edit student particulars
 
@@ -302,12 +303,21 @@ This endpoint allows create and edit of student document.
 
 ### Query Parameters
 
-Refer to schema above and studentId and token.
+Refer to schema above and studentId and token. It has the exact same as student creation. Other than that, the field `status` is compulsory and additional
+
+Sample:
+{
+
+...The one in [Add student](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#query-parameters-2),
+
+status: 'Suspended'
+
+}
 
 
 ## Delete student
 
-This endpoint permanently remove a student document
+This endpoint soft removes a student model.
 
 ### HTTP Request
 `DELETE http://localhost:3000/api/students`
@@ -318,3 +328,10 @@ Parameter  | Required | Description
 ---------  | -------  | -----------
 token      | true     | Obtained from login or register.
 studentId  | true     | The _id of the student document.
+
+Sample: (JSON)
+```
+{
+	"studentId": ["5a124ef40b71de2444f5e55c", "5a124ef40b71de2444f5e55a", "and many more..."]
+}
+```
