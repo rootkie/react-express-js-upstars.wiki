@@ -7,7 +7,6 @@ Users includes super admin, admin, advisors, volunteers. Basically anyone who ha
 const UserSchema = new Schema({
   email: {
     type: String,
-    lowercase: true,
     unique: true,
     trim: true,
     required: true
@@ -67,19 +66,16 @@ const UserSchema = new Schema({
     },
 
     schoolName: {
-      type: String,
-      required: true
+      type: String
     },
 
     schoolLevel: {
-      type: String,
-      required: true
+      type: String
     },
 
     schoolClass: {
-      type: String,
-      required: true
-    },
+      type: String
+    }
   },
 
   father: {
@@ -141,7 +137,7 @@ const UserSchema = new Schema({
       courseAndObjective: {
         type: String
       }
-      }],
+    }],
 
     achievements: [{
       _id: false,
@@ -210,10 +206,10 @@ const UserSchema = new Schema({
     competence: [{
       _id: false,
       languages: [{
-        type: String,
+        type: String
       }],
       subjects: [{
-        type: String,
+        type: String
       }],
       interests: [{
         type: String
@@ -240,8 +236,7 @@ const UserSchema = new Schema({
   },
 
   preferredTimeSlot: [{
-    type: String,
-    required: true
+    type: String
   }],
 
   status: {
@@ -250,11 +245,11 @@ const UserSchema = new Schema({
     required: true
   },
 
-  roles: {
-    type: [String],
+  roles: [{
+    type: String,
     required: true,
-    // enum: ['SuperAdmin', 'Tutor', 'Admin', 'SuperVisor', 'Mentor', 'External', 'Adhoc', 'Temporary', 'Helper'] //Mongoose error, can't use enum with required. Chose required
-  },
+    enum: ['SuperAdmin', 'Tutor', 'Admin', 'SuperVisor', 'Mentor', 'Adhoc', 'Temporary', 'Helper']
+  }],
 
   classes: [{
     type: Schema.ObjectId,
@@ -282,6 +277,10 @@ const UserSchema = new Schema({
 
   resetPasswordExpires: {
     type: Date
+  },
+
+  refreshToken: {
+    type: String
   }
 
 }, {
@@ -289,9 +288,11 @@ const UserSchema = new Schema({
   minimize: false
 })
 ```
-## Get all users
+**Note: the refresh token is not yet implemented. It is left in the database for future use**
+***
+## 1. Get all users
 
-This is to display all information of users that the user has permission to view
+This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`.
 
 ### HTTP Request
 `GET http://localhost:3000/api/users`
@@ -302,10 +303,10 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 
 
+***
+## 2. Get single user
 
-## Get single user
-
-This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user.
+This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user. Note, the user can have any status. Even `Deleted` or `Suspended` users' profiles can be retrieved for consideration in terms of changing Status if required. Non `Active` users are not able to log in thus unable to use this function at all. Only Admin have the ability to view profiles of `Deleted or Suspended` users.
 
 ### HTTP Request
 `GET http://localhost:3000/api/users/:id`
@@ -318,28 +319,36 @@ id        | true    | _id of the user
 
 ## Edit user particulars
 
-This endpoint allows user to edit his/her own particulars after registration. Admin is able to edit particulars of all the users
+This endpoint allows user to edit only his/her own particulars after registration. Conversely, Admin is able to edit particulars of all the users. Note, this does not allow for status to be edited. Moreover, everything should be resubmitted since the data overrides previous data and will remain blank if not provided.
 
 ### Sample Input
 
 ```json
 {
-  "userId": "596ccd390d32ad690af845ca",
-  "preferredTimeSlot": [
-    "nil"
-  ],
-  "profile": {
-    "name": "dude",
-    "gender": "M",
-    "dob": "2017-01-01T00:00:00.000Z",
-    "nationality": "SG",
-    "nric": "S1102s",
-    "address": "Blk #131-011",
-    "postalCode": 122222,
-    "homephone": 12345,
-    "handphone": 123,
-    "schoolName": "HCI"
-  }
+	"userId": "5a10436e2f3eac1b3868f4a9",
+	"profile": {
+		"name": "MrStudent1",
+		"nric": "T02302323A",
+		"gender": "M",
+		"dob": 02022002,
+		"nationality": "SG",
+		"address": "Blk Hwa Chong Instution",
+		"postalCode": 999999,
+		"homephone": 999999,
+		"handphone": 999999,
+		"schoolName": "HCI",
+		"schoolClass": "17S78",
+		"schoolLevel": "J3"
+	},
+	"misc": {
+		"formalEducation": {
+			"startDate": "02012006"
+		},
+		"hobbies": ["Test"],
+		"coursesSeminar": {
+			"year": "2017"
+		}
+	}
 }
 ```
 
@@ -351,7 +360,7 @@ This endpoint allows user to edit his/her own particulars after registration. Ad
 Refer to schema above and remember your token
 
 
-## Change Password
+## 3. Change Password
 
 This endpoint allows user to change his/her own password.
 
@@ -365,3 +374,15 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 userId    | true    | _id of the user
 oldPassword| true   | The old password of the user to authenticate the user
 newPassword| true   | The new password to be set for the user
+
+***
+
+## 4. Delete users' own personal account
+This API allows users to delete their account in times they feel they want to either recreate a new account or to shut down the account permanently.
+
+### Sample request
+```
+{
+	"userId": "5a23e690f99e7538b49c5169"
+}
+```
