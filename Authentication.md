@@ -1,4 +1,4 @@
-## Registration
+## 1. Registration
 
 * Password must be longer than 6 characters
 * Email must be unique
@@ -55,7 +55,7 @@ Sample JSON:
 
 *Note: This is the minimum to fill up a model without prompting a failure response or error. One could either fill in the minimum level during registration (to ease the process and to fill in the remaining at a later stage) or to fill in everything.
 
-## Authentication
+## 2. Login
 > Sample request:
 
 ```json
@@ -88,7 +88,7 @@ Parameter | Required | Description
 email     | true    | Used to login to the system
 password  | true    | Used to login to the system
 
-## Token check (Temp solution until the access token and refresh token schemes are completed)
+## 3. Token check (Temp solution until the access token and refresh token schemes are completed)
 
 This endpoint is just to check the authenticity of the token.
 
