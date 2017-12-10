@@ -53,6 +53,8 @@ Sample JSON:
 }
 ```
 
+*Note: This is the minimum to fill up a model without prompting a failure response or error. One could either fill in the minimum level during registration (to ease the process and to fill in the remaining at a later stage) or to fill in everything.
+
 ## Authentication
 > Sample request:
 
