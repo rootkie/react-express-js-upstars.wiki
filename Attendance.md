@@ -1,4 +1,4 @@
-## Add Attendance
+## 1. Add Attendance
 ***
 API: POST `api/attendance`
 
@@ -63,7 +63,8 @@ Sample response:
 }
 ```
 ***
-## Delete Attendance
+## 2. Delete Attendance
+This function permanently deletes the attendance
 API: DELETE `api/attendance`
 
 Sample input:
@@ -75,7 +76,7 @@ Sample input:
 ```
 ***
 
-## Get Attendance for ADMIN and SUPERADMIN
+## 3. Get Attendance for ADMIN and SUPERADMIN
 API: GET `/api/attendance/class/:classId?/dateStart/:dateStart?/dateEnd/:dateEnd?`
 
 ### Query Parameters
@@ -128,7 +129,7 @@ Sample response:
 ```
 
 ***
-## GET a User's or Student's attendance
+## 4. GET a User's or Student's attendance
 API: 
  - `api/attendance/user/:userId/:dateStart-:dateEnd/:classId?` for user
  - `/api/attendance/student/:studentId/:dateStart-:dateEnd/:classId?` for student
@@ -195,7 +196,7 @@ Sample Response:
 The same goes for students
 
 ***
-## Get Class Attendance summary
+## 5. Get Class Attendance summary
 API: GET `/api/attendance/:classId/summary`
 
 ### Query Params
