@@ -1,4 +1,9 @@
 ## Registration
+
+* Password must be longer than 6 characters
+* Email must be unique
+* Accounts with `status: 'Deleted'` will then be permanently deleted and recreated while registration. Else they can be restored by the SuperAdmin
+
 > Sample response:
 
 ```json
@@ -16,40 +21,60 @@
 }
 ```
 ### HTTP Request
+**Note: Please send the token only through using special headers: Cache-Control: no-cache** and **Pragma: no-cache**
+
 `POST http://localhost:3000/api/register`
 
 ### Query Parameters
 
-Parameter | Required | Description
---------- | ------- | -----------
-email     | true    | Used to login to the system
-password  | true    | Used to login to the system
-name      | true    | The displayed name
+Sample JSON:
 
-
+```
+{	
+	"email": "windows2@gmail.com",
+	"password": "password",
+	"profile": {
+		"name": "John Titor",
+		"gender": "M",
+		"dob": 20202002,
+		"nationality": "SG",
+		"nric": "T028281H",
+		"address": "123 TKK 456",
+		"postalCode": 123123,
+		"homephone": 999999,
+		"handphone": 999999,
+		"schoolName": "ProSchool",
+		"schoolClass": "18S77",
+		"schoolLevel": "Secondary"
+	},
+	"commencementDate": 20180101,
+	"exitDate": 20180701,
+	"preferredTimeSlot": "Everyday"
+}
+```
 
 ## Authentication
 > Sample request:
 
 ```json
 { 
-  "email": "a@a.com",
-  "password": "a",
+  "email": "windows2@gmail.com",
+  "password": "password",
 }
 ```
 > Sample response:
 
-```json
+```
 {
-  "token": "eyJhbGciO...(truncated)",
-  "user": {
-    "_id": "5913271185c3ea1cdd425b65",
-    "firstName": "a",
-    "lastName": "a",
-    "role": "Member",
-    "email": "a@a.com"
-  },
-  "status": "success"
+    "token": "eyJhbGciO(trunc)",
+    "_id": "5a1111574f52053930820a42",
+    "email": "windows2@gmail.com",
+    "roles": [
+        "Tutor",
+        "Admin",
+        "SuperAdmin"
+    ],
+    "name": "Admin1"
 }
 ```
 ### HTTP Request
@@ -61,7 +86,7 @@ Parameter | Required | Description
 email     | true    | Used to login to the system
 password  | true    | Used to login to the system
 
-## Token check
+## Token check (Temp solution until the access token and refresh token schemes are completed)
 
 This endpoint is just to check the authenticity of the token.
 
@@ -69,10 +94,11 @@ This endpoint is just to check the authenticity of the token.
 
 ```json
 {
-  "auth": false
+  "auth": _'Status'_
 }
 ```
 
+'Status' could be either *true* or *false
 ### HTTP Request
 `GET http://localhost:3000/api/check`
 
