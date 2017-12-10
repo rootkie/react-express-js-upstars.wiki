@@ -196,7 +196,7 @@ const StudentSchema = new Schema({
 
 ```
 
-## Get students
+## 1. Get students
 
 This is to display all information of students. The students must have status `'Active'` and not `Deleted` or `Suspended`
 
@@ -209,7 +209,7 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 
 
-## Get single student
+## 2. Get single student
 
 This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
 
@@ -222,7 +222,7 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the student
 
-## Add student particulars
+## 3. Add student particulars
 
 This endpoint allows create student document.
 
@@ -294,7 +294,7 @@ The full complete student model in JSON:
 ```
  - Note: Only profile object is compulsory. The rest are optional. Admin field is only allowed (by back-end) when a token that has admin rights is provided (or simply ignored during an instance of insufficient rights)
 
-## Edit student particulars
+## 4. Edit student particulars
 
 This endpoint allows create and edit of student document.
 
@@ -315,7 +315,7 @@ status: 'Suspended'
 }
 
 
-## Delete student
+## 5. Delete student
 
 This endpoint soft removes a student model.
 
