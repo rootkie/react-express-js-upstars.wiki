@@ -43,7 +43,7 @@ token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
   }]
 ```
 
-## Get All Classes
+## 1. Get All Classes
 This end point retrieves all classes with all information and the newly created classes are the top entries.
 
 ### HTTP Request
@@ -55,7 +55,7 @@ token     | true    | Obtained from login or register.
 
 
 
-## Get Class by ID
+## 2. Get Class by ID
 This end point allows you get the information on a single class by id
 ### HTTP Request
 `GET http://localhost:3000/api/class/:id`
@@ -70,7 +70,7 @@ id        | true    | The id of the class you are querying
 
 
 
-## Add Class
+## 3. Add Class
 
 This end point allows you to add a class. The className and dayAndTime has to be unique.
 
@@ -98,7 +98,7 @@ venue      | true     | Just a string to describe the place where lessons take p
 dayAndTime | true     | Just a string to indicate the schedule of lessons
 startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
 
-## Edit Class
+## 4. Edit Class
 
 This end point allows you to edit anything about a class.
 
@@ -128,7 +128,7 @@ venue      | true     | Just a string to describe the place where lessons take p
 dayAndTime | true     | Just a string to indicate the schedule of lessons
 startDate  | true     | The first day of lesson. Please enter in ISODATE format.
 
-## Add Student To Class
+## 5. Add Student To Class
 
 This end point allows you to add multiple or a single student to a single class.
 
@@ -153,7 +153,7 @@ studentIds | true     | an array of ids of students. E.g. ["studentid1","student
 
 
 
-## Delete Students From Class
+## 6. Delete Students From Class
 
 This end point allows you to delete students from a class
 
@@ -176,7 +176,7 @@ token      | true     | Obtained from login or register.
 classId    | true     | The id of the class.
 studentIds  | true    | an array of ids of students. E.g. ["studentid1","studentid2"]. Even if it's just one student, put it in an array like ['studentid']
 
-## Add Users/Tutors To Class
+## 7. Add Users/Tutors To Class
 
 This end point allows you to add users to a single class.
 
@@ -201,7 +201,7 @@ userIds    | true     | The ids of the user. (refer to top, similar to studentid
 
 
 
-## Delete Users/Tutors From Class
+## 8. Delete Users/Tutors From Class
 
 This end point allows you to delete users from a class
 
@@ -224,7 +224,7 @@ token      | true     | Obtained from login or register.
 classId    | true     | The _id of the class.
 userIds    | true     | The ids of the user. (refer to top, similar to studentids)
 
-## Assign External Personnel To Class
+## 9. Assign External Personnel To Class
 
 This end point allows you to create or edit an existing external personnel and adding them to a class.
 
@@ -254,7 +254,7 @@ relationTo | false    | Student or Volunteer or ""
 nameOfRelatedPersonnel| false | The name of the person that is related to the external personnel
 
 
-## Remove External Personnel From Class
+## 10. Remove External Personnel From Class
 
 This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
 
@@ -275,3 +275,13 @@ Parameter  | Required | Description
 token      | true     | Obtained from login or register.
 classId    | true     | The _id of the class.
 externalId | true     | The _id of the external personnel (NOT NRIC)
+
+## 11. Delete Class Permanently
+There are no soft delete function because it would be too much trouble. This function allows for mass deletion of class
+
+### Request
+```
+{
+	"classId": ["5a16c17e2cbf6e2e4cea545a", "and many more if needed"]
+}
+```
