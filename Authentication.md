@@ -100,7 +100,7 @@ This endpoint is just to check the authenticity of the token.
 }
 ```
 
-'Status' could be either *true* or *false
+'Status' could be either *true* or *false*
 ### HTTP Request
 `GET http://localhost:3000/api/check`
 
