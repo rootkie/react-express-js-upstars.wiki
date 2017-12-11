@@ -213,6 +213,8 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 
 This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
 
+*Note: Populated classes would show their status as either `Active` or `Stopped`. Front end should proceed and sort them individually.
+
 ### HTTP Request
 `GET http://localhost:3000/api/students/:id`
 
@@ -224,7 +226,7 @@ id        | true    | _id of the student
 
 ## 3. Add student particulars
 
-This endpoint allows create student document.
+This endpoint allows create student document. The default status of a student is `Active`
 
 ### HTTP Request
 `POST http://localhost:3000/api/students`
@@ -317,7 +319,7 @@ status: 'Suspended'
 
 ## 5. Delete student
 
-This endpoint soft removes a student model.
+This endpoint soft removes a student model. Moreover there are a few functions to be elaborated in the deletion process wiki.
 
 ### HTTP Request
 `DELETE http://localhost:3000/api/students`
