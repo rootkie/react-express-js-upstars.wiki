@@ -44,7 +44,7 @@ token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
 ```
 
 ## 1. Get All Classes
-This end point retrieves all classes with all information and the newly created classes are the top entries.
+This end point retrieves all classes with all information and the newly created classes are the top entries. It is sorted to both `Active` and `Stopped` classes.
 
 ### HTTP Request
 `GET http://localhost:3000/api/class`
@@ -100,7 +100,10 @@ startDate  | true     | The first day of lesson. Please enter in the format of Y
 
 ## 4. Edit Class
 
-This end point allows you to edit anything about a class.
+This end point allows you to edit anything about a class. The most important features includes:
+* Editing the class location or time
+* Editing the status
+* The process of deletion would be explained in another wiki page
 
 ### Sample Input
 ```json
@@ -110,7 +113,8 @@ This end point allows you to edit anything about a class.
     "classType":"Enrichment",
     "venue":"somewhere",
     "dayAndTime":"wednesday",
-    "startDate":"2017-01-01T00:00:00.000Z"
+    "startDate":"2017-01-01T00:00:00.000Z",
+    "status": "Stopped"
 }
 ```
 
@@ -276,8 +280,8 @@ token      | true     | Obtained from login or register.
 classId    | true     | The _id of the class.
 externalId | true     | The _id of the external personnel (NOT NRIC)
 
-## 11. Delete Class Permanently
-There are no soft delete function because it would be too much trouble. This function allows for mass deletion of class
+## 11. Delete Class (Soft delete)
+There are only soft delete function. This function allows for mass deletion of class by simply keying in an array of classes. Their individual status would be changed to `'Stopped'`
 
 ### Request
 ```
