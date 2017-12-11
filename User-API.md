@@ -306,7 +306,11 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 ***
 ## 2. Get single user
 
-This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user. Note, the user can have any status. Even `Deleted` or `Suspended` users' profiles can be retrieved for consideration in terms of changing Status if required. Non `Active` users are not able to log in thus unable to use this function at all. Only Admin have the ability to view profiles of `Deleted or Suspended` users.
+This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user. 
+* Note, the user can have any status. 
+* Even `Deleted` or `Suspended` users' profiles can be retrieved for consideration in terms of changing Status if required. 
+* Non `Active` users are not able to log in thus unable to use this function at all. Only Admin have the ability to view profiles of `Deleted or Suspended` users.
+* The populated classes (if any) would show the status of the class as either `Active` or `Stopped`
 
 ### HTTP Request
 `GET http://localhost:3000/api/users/:id`
@@ -317,9 +321,11 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the user
 
-## Edit user particulars
+## 3. Edit user particulars
 
-This endpoint allows user to edit only his/her own particulars after registration. Conversely, Admin is able to edit particulars of all the users. Note, this does not allow for status to be edited. Moreover, everything should be resubmitted since the data overrides previous data and will remain blank if not provided.
+* This endpoint allows user to edit only his/her own particulars after registration. 
+* Conversely, Admin is able to edit particulars of all the users. 
+* Note, this does not allow for status or classes to be edited. 
 
 ### Sample Input
 
@@ -360,7 +366,7 @@ This endpoint allows user to edit only his/her own particulars after registratio
 Refer to schema above and remember your token
 
 
-## 3. Change Password
+## 4. Change Password
 
 This endpoint allows user to change his/her own password.
 
@@ -377,7 +383,7 @@ newPassword| true   | The new password to be set for the user
 
 ***
 
-## 4. Delete users' own personal account
+## 5. Delete users' own personal account
 This API allows users to delete their account in times they feel they want to either recreate a new account or to shut down the account permanently.
 
 ### Sample request
