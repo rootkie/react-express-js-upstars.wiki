@@ -1,5 +1,3 @@
-### Currently outdated. Fixing soon
-
 # Table of contents
 
 + Getting started
@@ -13,6 +11,7 @@
     + [User](https://github.com/rootkie/react-express-js-upstars/wiki/User-API)
 
 + Examples
+    + [Deletion Process](https://github.com/rootkie/react-express-js-upstars/wiki/Deletion-Process)
 + Errors (TBC later)
     + 404
     + 403
