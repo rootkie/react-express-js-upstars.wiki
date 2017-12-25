@@ -2,7 +2,7 @@
 
 * Password must be longer than 6 characters
 * Email must be unique
-* Accounts with `status: 'Deleted'` will then be permanently deleted and recreated while registration. Else they can be restored by the SuperAdmin
+* Accounts with `status: 'Deleted'` will then be permanently deleted. This process occurs as the account email and password are changed to a random string. User is recreated while registration as the email used is no longer a duplicate. All accounts can be restored but permanently deleted accounts that has email of string in format: `deleted{id}@upstars.com` should not be touched.
 
 > Sample response:
 
