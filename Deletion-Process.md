@@ -8,7 +8,7 @@ In this API, the SuperAdmin has the ability to change the status and roles of an
 * If the status is `Active` - The Admin could decide to change a user status from `Pending` to `Active`. Nothing special happens.
 * If the status is `Suspended` - The admin might want to suspend a user to prevent log in to allow for further actions. In this case, the classes that the user belong in would continue to be present in the user's database records. However, the userID would be removed from the class. (Due to double bind nature of our database)
 * If the status is `Deleted` - The admin might want to totally delete an account for any reason. The process is exactly the same as `Suspended`. 
-* Upon account registration of an email of a deleted account, the old account will retain its _id so that attendance can be traced and won't break. The email and password, however, are changed to a fixed string coded by the system.
+* Upon account registration of an email of a deleted account, the old account will retain its _id so that attendance can be traced and won't break. The email and password, however, are changed to a true random string coded by the system. The system uses the nodejs native package **crypto** which provides for true randomness.
 
 During the restoration of an account to `Active` from either `Deleted` or `Suspended`, if there are any classes that the user belongs in, their ID would be automatically added back to the classes models.
 
