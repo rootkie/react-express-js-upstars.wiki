@@ -334,5 +334,48 @@ Sample response:
 
 > Note: All attendance are sorted to be in `date` before `class`
 
+***
+## 6. Get All Class Attendance summary (Awaiting PR but completed)
+API: GET `/api/attendance/summary/all`
+
+This works in a way requested in the docs. In the event that there are no users or students, the system will display 0 as a default value.
+***
+Sample response:
+```
+{
+    "editedActiveClass": [
+        {
+            "userNumber": 0,
+            "studentNumber": 0,
+            "className": "16S71",
+            "dayAndTime": "2017 Monday 7pm",
+            "id": "5a124ea90b71de2444f5e559",
+            "STRatio": 0,
+            "usersPercentage": 0,
+            "studentsPercentage": 0
+        },
+        {
+            "userNumber": 2,
+            "studentNumber": 3,
+            "className": "16S72",
+            "dayAndTime": "2017 Monday 7pm",
+            "id": "5a124ec30b71de2444f5e55a",
+            "STRatio": 1.5,
+            "usersPercentage": 0.5,
+            "studentsPercentage": 0.8
+        },
+        {
+            "userNumber": 0,
+            "studentNumber": 2,
+            "className": "16S74",
+            "dayAndTime": "2017 Monday 7pm",
+            "id": "5a2548e5fc613553d8f4a52e",
+            "STRatio": 0,
+            "usersPercentage": 0,
+            "studentsPercentage": 1
+        }
+    ]
+}
+```
 
 
