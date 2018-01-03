@@ -2,7 +2,7 @@ Here holds the endpoints that are exclusive to superAdmin. All endpoints here re
 ***
 ## 1. Change password
 
-Admin is allowed to change password of any user. This can be used as one of the 2 ways to reset a user's password
+Admin is allowed to change password of any user. This can be used as one of the 2 ways to reset a user's password. However, for security purposes, the admin cannot change the password of `Deleted` users or `PermaDeleted` users even if their _id and emails can be retrieved via unofficial means.
 
 ### HTTP Request
 `POST http://localhost:3000/api/admin/changePassword`
