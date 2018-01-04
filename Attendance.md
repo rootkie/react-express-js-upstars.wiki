@@ -204,135 +204,109 @@ Parameter | Required | Description
 --------- | ------- | -----------
 classId   | true    | A specific class to search
 
+While the data might seem weird, it will be explained on how the data is exactly used.
+
+* Firstly, the start consists of the necessary statistics for the entire class, like the number of tutors and students as well as the student-tutor ratio.
+* Next, the compiledStudent and compiledUser attendance are in the format of arrays of JSON. Each object contains the name, id, the individual attendance statistics like number of classes attended and percentage etc.
+* The details segment contains an array of a fixed length for all users and students. In this case is 6 since there are a total of 6 sessions held by that class. Regardless if one is part of that class or not, if they have some sort of attendance with it, even if it is just for 1 session, their details array will have length of 6.
+* Take the example of User1 below. The first 5 are numbers which denotes if he is absent or present. The last entry is a dash (-) symbolises that he is no longer in that class and thus having a dash. People who are added late would also see dashes in the early dates since one is not a class member at that time.
+* This format allows for easy sorting and eventually export to csv (future feature)
+* The last is attendanceDates, a compilation of all dates that the class took attendance. The dates are to be used as the headers of the table. The details of any user / tutor would contain the status corresponding to that date, placed at the body.
 ***
 Sample response:
 ```
 {
     "status": "success",
-    "foundAttendanceforUser": [
+    "studentNumber": 1,
+    "tutorNumber": 2,
+    "studentTutorRatio": 0.5,
+    "compiledStudentAttendance": [
         {
-            "_id": "5961f6a81efa9f1a21fd7187",
-            "userName": [
-                "Tutor1"
-            ],
-            "userAttendance": [
-                {
-                    "status": 1,
-                    "date": "2017-02-11T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-11T00:00:00.000Z",
-                    "type": "PHoliday"
-                },
-                {
-                    "status": 1,
-                    "date": "2017-01-07T00:00:00.000Z",
-                    "type": "Class"
-                }
-            ],
-            "total": 2,
-            "attended": 2,
-            "percentage": 1
-        },
-        {
-            "_id": "593d30589ac96b19e0fbd6ef",
-            "userName": ["Tutor2"],
-            "userAttendance": [
-                {
-                    "status": 0,
-                    "date": "2017-02-11T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-11T00:00:00.000Z",
-                    "type": "PHoliday"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-07T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-05T00:00:00.000Z",
-                    "type": "Class"
-                }
-            ],
-            "total": 3,
-            "attended": 0,
-            "percentage": 0
-        },
-        {
-            "_id": "5908abfad4d25a79a80a9c53",
-            "userName": ["Tutor3"],
-            "userAttendance": [
-                {
-                    "status": 1,
-                    "date": "2017-02-11T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-11T00:00:00.000Z",
-                    "type": "PHoliday"
-                },
-                {
-                    "status": 1,
-                    "date": "2017-01-07T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 1,
-                    "date": "2017-01-05T00:00:00.000Z",
-                    "type": "Class"
-                }
-            ],
-            "total": 3,
-            "attended": 3,
-            "percentage": 1
-        }
-    ],
-    "foundAttendanceforStudent": [
-        {
-            "_id": "593ce8a63077e15bf094f0c1",
+            "studentID": "5a124ef40b71de2444f5e55b",
             "studentName": [
-                "Senpai"
+                "Saitama.com"
             ],
-            "studentAttendance": [
-                {
-                    "status": 1,
-                    "date": "2017-02-11T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-11T00:00:00.000Z",
-                    "type": "PHoliday"
-                },
-                {
-                    "status": 1,
-                    "date": "2017-01-07T00:00:00.000Z",
-                    "type": "Class"
-                },
-                {
-                    "status": 0,
-                    "date": "2017-01-05T00:00:00.000Z",
-                    "type": "Class"
-                }
-            ],
-            "total": 3,
-            "attended": 2,
-            "percentage": 0.66666666667
+            "total": 5,
+            "attended": 4,
+            "percentage": 0.8,
+            "details": [
+                1,
+                1,
+                1,
+                0,
+                0,
+                1
+            ]
         }
     ],
-    "tutorStudentRatio": 3
+    "compiledUserAttendance": [
+        {
+            "userID": "5a16745e39225c42886ebf10",
+            "userName": ["User1"],
+            "total": 4,
+            "attended": 0,
+            "percentage": 0,
+            "details": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                "-"
+            ]
+        },
+        {
+            "userID": "5a1111574f52053930820a42",
+            "userName": [
+                "Admin1"
+            ],
+            "total": 5,
+            "attended": 5,
+            "percentage": 1,
+            "details": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                1
+            ]
+        }
+    ],
+    "attendanceDates": [
+        {
+            "_id": "5a16c72c4125cf6f54377798",
+            "type": "Class",
+            "date": "1970-01-01T05:36:10.111Z"
+        },
+        {
+            "_id": "5a16c7494125cf6f543777a1",
+            "type": "Class",
+            "date": "1970-01-01T05:36:10.112Z"
+        },
+        {
+            "_id": "5a17b84cde21e4cb7dd98460",
+            "type": "Class",
+            "date": "1970-01-01T05:36:10.113Z"
+        },
+        {
+            "_id": "5a4cdc72e31476039ccc7251",
+            "type": "Class",
+            "date": "2017-12-17T16:00:00.000Z"
+        },
+        {
+            "_id": "5a460aac87c5e702c3afd8c9",
+            "type": "PHoliday",
+            "date": "2017-12-21T16:00:00.000Z"
+        },
+        {
+            "_id": "5a44f38f87b57fd0135c04c6",
+            "type": "Class",
+            "date": "2017-12-28T13:36:19.000Z"
+        }
+    ]
 }
 ```
-
-> Note: All attendance are sorted to be in `date` before `class`
 
 ***
 ## 6. Get All Class Attendance summary (Awaiting PR but completed)
