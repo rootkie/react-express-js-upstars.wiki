@@ -291,7 +291,8 @@ The full complete student model in JSON:
 		"commencementDate": "2017-01-01T00:00:00.000Z",
 		"exitDate": "2017-01-01T00:00:00.000Z",
 		"exitReason": ""
-	}
+	},
+        "captchaCode": "03AJIzXZ4X_OX48vCtzimqB-yf-..."
 }
 ```
  - Note: Only profile object is compulsory. The rest are optional. Admin field is only allowed (by back-end) when a token that has admin rights is provided (or simply ignored during an instance of insufficient rights)
