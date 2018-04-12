@@ -208,8 +208,20 @@ Parameter | Required | Description
 --------- | ------- | -----------
 token     | true    | Obtained from login or register. Place in x-access-token header
 
+## 2. Get students that are not covered in Part 1
 
-## 2. Get single student
+This is to display all information of students. The students must have status other than `'Active'` such as `Deleted` or `Suspended`
+
+### HTTP Request
+`GET http://localhost:3000/api/otherStudents`
+
+### Query Parameters
+Parameter | Required | Description
+--------- | ------- | -----------
+token     | true    | Obtained from login or register. Place in x-access-token header
+
+
+## 3. Get single student
 
 This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
 
@@ -224,7 +236,7 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the student
 
-## 3. Add student particulars
+## 4. Add student particulars
 
 This endpoint allows create student document. The default status of a student is `Active`
 
@@ -297,7 +309,7 @@ The full complete student model in JSON:
 ```
  - Note: Only profile object is compulsory. The rest are optional. Admin field is only allowed (by back-end) when a token that has admin rights is provided (or simply ignored during an instance of insufficient rights)
 
-## 4. Edit student particulars
+## 5. Edit student particulars
 
 This endpoint allows create and edit of student document.
 
@@ -318,7 +330,7 @@ status: 'Suspended'
 }
 
 
-## 5. Delete student
+## 6. Delete student
 
 This endpoint soft removes a student model. Moreover there are a few functions to be elaborated in the deletion process wiki.
 
