@@ -305,7 +305,7 @@ token     | true    | Obtained from login or register. Place in x-access-token h
 ***
 ## 2. Get all other users
 
-This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is NOT `Active`.
+This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is NOT `Active`. Note: There are 2 fields returned from response - usersPending and usersOthers. This is to facilitate the front end to sort them so the admin can focus on accepting pending users (possibly after an interview)
 
 ### HTTP Request
 `GET http://localhost:3000/api/otherUsers`
