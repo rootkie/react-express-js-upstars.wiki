@@ -303,21 +303,7 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 
 ***
-## 2. Get all other users
-
-This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is NOT `Active`. Note: There are 2 fields returned from response - usersPending and usersOthers. This is to facilitate the front end to sort them so the admin can focus on accepting pending users (possibly after an interview)
-
-### HTTP Request
-`GET http://localhost:3000/api/otherUsers`
-
-### Query Parameters
-Parameter | Required | Description
---------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
-
-
-***
-## 3. Get single user
+## 2. Get single user
 
 This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user. 
 * Note, the user can have any status. 
@@ -334,7 +320,7 @@ Parameter | Required | Description
 token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the user
 
-## 4. Edit user particulars
+## 3. Edit user particulars
 
 * This endpoint allows user to edit only his/her own particulars after registration. 
 * Conversely, Admin is able to edit particulars of all the users. 
@@ -379,7 +365,7 @@ id        | true    | _id of the user
 Refer to schema above and remember your token
 
 
-## 5. Change Password
+## 4. Change Password
 
 This endpoint allows user to change his/her own password.
 
@@ -396,7 +382,7 @@ newPassword| true   | The new password to be set for the user
 
 ***
 
-## 6. Delete users' own personal account
+## 5. Delete users' own personal account
 This API allows users to delete their account in times they feel they want to either recreate a new account or to shut down the account permanently.
 
 ### Sample request
