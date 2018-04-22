@@ -80,6 +80,7 @@ The response are similar to the API used to retrieve [pending users](https://git
 The superAdmin might want to perform a large deletion. If this is not required we can edit it away. Here just for convenience in case needed.
 
 ### Request (Sample)
+Link: `http://localhost:3000/api/admin/multipleUserDelete`
 ```
 {
 	"userId": ["5a23e47775822d4e7c7a69a4", "321983831831931938122", "and many more..."]
@@ -91,8 +92,11 @@ The response would tell you the number that is successfully deleted. If a deleti
 ## 6. User registration
 An API for instant user creation that has the status of `'Active'` instead of `'Pending'` when registering through the usual method.
 
+### Request
+`http://localhost:3000/api/admin/user`
+
 ### Response
-The response has exactly the same requirements as a usual registration with the exception that one could assign roles to this user.
+The response has exactly the same requirements as a usual registration with the exception that one could assign roles to this user. Follow the sample format as all it requires is these information. Nothing else. The rest can be updated later.
 
 ``` (sample)
 {	
