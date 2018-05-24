@@ -80,7 +80,7 @@ The response are similar to the API used to retrieve [pending users](https://git
 The superAdmin might want to perform a large deletion. If this is not required we can edit it away. Here just for convenience in case needed.
 
 ### Request (Sample)
-Link: `http://localhost:3000/api/admin/multipleUserDelete`
+Link: DELETE `http://localhost:3000/api/admin/user`
 ```
 {
 	"userId": ["5a23e47775822d4e7c7a69a4", "321983831831931938122", "and many more..."]
