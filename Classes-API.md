@@ -5,6 +5,13 @@ Token can be stored in request body using json `{ "token":"jsadifjiasdjifjdsi" }
 
 token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
 
+```
+Change log:
+1. More filtering for getAll function in classes. Refer to it for more information.
+2. Added Status for classes.
+3. Remove support for external users, since they might as well be a user with less permissions.
+```
+
 ## Class Schema
 ```javascript
   className: {
@@ -40,36 +47,95 @@ token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
   externalPersonnel: [{
     type: Schema.ObjectId,
     ref: 'External'
-  }]
+  }],
+  status: {
+    type: String,
+    default: 'Active',
+    required: true
+  }
 ```
 
+***
 ## 1. Get All Classes
 This end point retrieves all classes with all information and the newly created classes are the top entries. It is sorted to both `Active` and `Stopped` classes.
 
 ### HTTP Request
-`GET http://localhost:3000/api/class`
-### Query Parameters
-Parameter | Required | Description
---------- | ------- | -----------
-token     | true    | Obtained from login or register.
+**GET** `http://localhost:3000/api/class`
 
+### Sample Response
+```
+{
+    "activeClasses":[
+        {
+            "status":"Active",
+            "_id":"5a8538d45cb603284762bae4",
+            "className":"Hawk Coy",
+            "classType":"Tuition",
+            "venue":"BMTC Sch 2",
+            "dayAndTime":"Everyday",
+            "__v":0
+        },
+        {
+            "status":"Active",
+            "_id":"5a8539855cb603284762bae5",
+            "className":"Testsss",
+            "classType":"Tuition",
+            "venue":"s",
+            "dayAndTime":"sss",
+            "__v":0
+        }
+    ],
+    "stoppedClasses":[]
+}
+```
 
-
+***
 ## 2. Get Class by ID
 This end point allows you get the information on a single class by id
 ### HTTP Request
-`GET http://localhost:3000/api/class/:id`
+**GET** `http://localhost:3000/api/class/:id`
 Example:
-`GET http://localhost:3000/api/class/5e0c1271185c3ea1cdd425b65`
+`http://localhost:3000/api/class/5a8539855cb603284762bae5`
 
-### Query Parameters
+### Query URI Parameters
 Parameter | Required | Description
 --------- | ------- | -----------
-token     | true    | Obtained from login or register.
 id        | true    | The id of the class you are querying
 
+### Sample Response
+```
+{
+    "class":{
+        "students":[
+            {
+                "profile":{
+                    "name":"final"
+                },
+                "_id":"597ca945b1e5100a320d289f"
+            }
+        ],
+        "users":[
+            {
+                "profile":{
+                    "name":"Admin"
+                },
+                "_id":"59c65c7d860b5d3fce0096b2"
+            }
+        ],
+        "externalPersonnel":[],
+        "status":"Active",
+        "_id":"5a8539855cb603284762bae5",
+        "className":"Testsss",
+        "classType":"Tuition",
+        "venue":"s",
+        "dayAndTime":"sss",
+        "startDate":"2018-02-17T07:40:16.000Z",
+        "__v":0
+    }
+}
+```
 
-
+***
 ## 3. Add Class
 
 This end point allows you to add a class. The className and dayAndTime has to be unique.
@@ -77,7 +143,7 @@ This end point allows you to add a class. The className and dayAndTime has to be
 ### Sample Input
 ```json
 {
-    "className":"an awesome new class2",
+    "className":"Math Class batch 72th 2018",
     "classType":"Tuition",
     "venue":"somewhere",
     "dayAndTime":"wednesday",
@@ -86,24 +152,25 @@ This end point allows you to add a class. The className and dayAndTime has to be
 ```
 
 ### HTTP Request
-`POST http://localhost:3000/api/class`
+**POST** `http://localhost:3000/api/class`
 
 ### Query Parameters
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
-className  | true     | The name of the class. If the class name exists, you would be updating the class. If the class name does not exist, you would create a new class.
+className  | true     | The name of the class. If the class name exist, you will be prompted an error. Best to add unique verifies such as year or batch to it.
 classType  | true     | It can be "Tuition" or "Enrichment".
 venue      | true     | Just a string to describe the place where lessons take place
 dayAndTime | true     | Just a string to indicate the schedule of lessons
 startDate  | true     | The first day of lesson. Please enter in the format of YYYYMMDD . e.g 20170216
 
+***
 ## 4. Edit Class
 
 This end point allows you to edit anything about a class. The most important features includes:
 * Editing the class location or time
 * Editing the status
 * The process of deletion would be explained in another wiki page
+* Since status is involved, only superAdmin is allowed this function
 
 ### Sample Input
 ```json
@@ -119,7 +186,7 @@ This end point allows you to edit anything about a class. The most important fea
 ```
 
 ### HTTP Request
-`PUT http://localhost:3000/api/class`
+**PUT** `http://localhost:3000/api/class`
 
 ### Query Parameters
 Parameter  | Required | Description
@@ -132,9 +199,11 @@ venue      | true     | Just a string to describe the place where lessons take p
 dayAndTime | true     | Just a string to indicate the schedule of lessons
 startDate  | true     | The first day of lesson. Please enter in ISODATE format.
 
+***
 ## 5. Add Student To Class
 
 This end point allows you to add multiple or a single student to a single class.
+* This works both way of adding students to class and class to student profile. So that 2 way data is binded and grouped (similarly to linking / SQL Joins)
 
 ### Sample Input
 
@@ -146,20 +215,18 @@ This end point allows you to add multiple or a single student to a single class.
 ```
 
 ### HTTP Request
-`POST http://localhost:3000/api/students/class`
+**POST** `http://localhost:3000/api/students/class`
 
 ### Query Parameters
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
 classId    | true     | The id of the class.
 studentIds | true     | an array of ids of students. E.g. ["studentid1","studentid2"]. Even if it's just one student, put it in an array like ['studentid']
 
-
-
+***
 ## 6. Delete Students From Class
 
-This end point allows you to delete students from a class
+This end point allows you to perform soft deletion students from a class.
 
 ### Sample Input
 
@@ -171,15 +238,15 @@ This end point allows you to delete students from a class
 ```
 
 ### HTTP Request
-`DELETE http://localhost:3000/api/students/class`
+**DELETE** `http://localhost:3000/api/students/class`
 
 ### Query Parameters
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
 classId    | true     | The id of the class.
 studentIds  | true    | an array of ids of students. E.g. ["studentid1","studentid2"]. Even if it's just one student, put it in an array like ['studentid']
 
+***
 ## 7. Add Users/Tutors To Class
 
 This end point allows you to add users to a single class.
@@ -194,17 +261,15 @@ This end point allows you to add users to a single class.
 ```
 
 ### HTTP Request
-`POST http://localhost:3000/api/users/class`
+**POST** `http://localhost:3000/api/users/class`
 
 ### Query Parameters
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
 classId    | true     | The _id of the class.
-userIds    | true     | The ids of the user. (refer to top, similar to studentids)
+userIds    | true     | The ids of the user. (refer to top, similar to studentIds)
 
-
-
+***
 ## 8. Delete Users/Tutors From Class
 
 This end point allows you to delete users from a class
@@ -219,16 +284,15 @@ This end point allows you to delete users from a class
 ```
 
 ### HTTP Request
-`DELETE http://localhost:3000/api/users/class`
+**DELETE** `http://localhost:3000/api/users/class`
 
 ### Query Parameters
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
 classId    | true     | The _id of the class.
 userIds    | true     | The ids of the user. (refer to top, similar to studentids)
 
-## 9. Assign External Personnel To Class
+## 9. Assign External Personnel To Class (NOT USED, likely to be deprecated)
 
 This end point allows you to create or edit an existing external personnel and adding them to a class.
 
@@ -245,7 +309,7 @@ This end point allows you to create or edit an existing external personnel and a
 }
 ```
 ### HTTP Request
-`POST http://localhost:3000/api/external/class`
+**POST** `http://localhost:3000/api/external/class`
 
 Parameter  | Required | Description
 ---------  | -------  | -----------
@@ -258,7 +322,7 @@ relationTo | false    | Student or Volunteer or ""
 nameOfRelatedPersonnel| false | The name of the person that is related to the external personnel
 
 
-## 10. Remove External Personnel From Class
+## 10. Remove External Personnel From Class (NOT USED, likely to be deprecated)
 
 This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
 
@@ -272,7 +336,7 @@ This end point allows you to remove an external personnel from the class. Note t
 ```
 
 ### HTTP Request
-`DELETE http://localhost:3000/api/external/class`
+**DELETE** `http://localhost:3000/api/external/class`
 
 Parameter  | Required | Description
 ---------  | -------  | -----------
@@ -289,3 +353,6 @@ There are only soft delete function. This function allows for mass deletion of c
 	"classId": ["5a16c17e2cbf6e2e4cea545a", "and many more if needed"]
 }
 ```
+
+### Request API
+**DELETE** `http://localhost:3000/api/class`
