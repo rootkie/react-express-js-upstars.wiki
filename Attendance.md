@@ -1,6 +1,12 @@
-## 1. Add Attendance
-***
-API: POST `api/attendance`
+```
+Change log:
+1. Removed a lot of unnecessary data response since front end does not require it.
+2. Added ability to view the info of one single attendance via its ID
+```
+
+## 1. Add / Edit Attendance
+
+API: **POST** `http://localhost:3000/api/attendance`
 
 Sample Input:
 ```
@@ -29,57 +35,37 @@ Sample response:
 
 ```
 {
-    "status": "success",
-    "attendance": {
-        "_id": "596993ec7aa8b5ef05eee9ae",
-        "class": "59662a143a8dff1add4e9ae1",
-        "updatedAt": "2017-07-22T05:48:19.586Z",
-        "hours": 0,
-        "type": "PHoliday",
-        "__v": 0,
-        "createdAt": "2017-07-15T04:02:52.906Z",
-        "students": [
-            {
-                "status": 0,
-                "list": "593ce8a63077e15bf094f0c1"
-            }
-        ],
-        "users": [
-            {
-                "status": 0,
-                "list": "5908abfad4d25a79a80a9c53"
-            },
-            {
-                "status": 0,
-                "list": "593d30589ac96b19e0fbd6ef"
-            },
-            {
-                "status": 0,
-                "list": "5961f6a81efa9f1a21fd7187"
-            }
-        ],
-        "date": "2017-01-11T00:00:00.000Z"
-    }
+    "status": "success"
 }
 ```
+
 ***
 ## 2. Delete Attendance
-This function permanently deletes the attendance
-API: DELETE `api/attendance`
+This function permanently deletes the attendance. Soft delete is not used since attendance is independent of other DBs and does not need to preserve it.
+
+API: **DELETE** `http://localhost:3000/api/attendance`
 
 Sample input:
 ```
 {
-    "date": 20170101
+    "attendanceId": "591231dwssd9818318d43"
     "classId": "59186dd287cd4c8cb8a277f8"
 }
 ```
+
+Sample response:
+
+```
+{
+    "status": "success"
+}
+```
+
 ***
-
 ## 3. Get Attendance for ADMIN and SUPERADMIN
-API: GET `/api/attendance/class/:classId?/dateStart/:dateStart?/dateEnd/:dateEnd?`
+API: **GET** `http://localhost:3000/api/attendance/class/:classId?/dateStart/:dateStart?/dateEnd/:dateEnd?`
 
-### Query Parameters
+### Query URI Parameters
 
 Parameter | Required | Description
 --------- | ------- | -----------
@@ -87,9 +73,9 @@ classId   | optional    | Any specific class to search
 dateStart  | optional    | Date to start searching (inclusive)
 dateEnd      | optional    | Date to end the search (inclusive) 
 
-1. `/api/attendance/class/dateStart/20170101/dateEnd` This searches for attendance after 2017-01-01 in all classes.
-2. `/api/attendance/class/12345/dateStart/20170101/dateEnd/20170701` searches for attendance in class `12345` after 2017-01-01 and before 2017-07-01
-3. `/api/attendance/class/dateStart/dateEnd` returns every single attendance (limits to 100)
+1. `http://localhost:3000/api/attendance/class/dateStart/20170101/dateEnd`. This searches for attendance after 2017-01-01 in all classes.
+2. `http://localhost:3000/api/attendance/class/12345/dateStart/20170101/dateEnd/20170701` searches for attendance in classId `12345` after 2017-01-01 and before 2017-07-01
+3. `http://localhost:3000/api/attendance/class/dateStart/dateEnd` returns every single attendance (limits to 200)
 
 Sample response: 
 ```
@@ -101,27 +87,10 @@ Sample response:
             "class": {
                         "_id": "59186dd287cd4c8cb8a277f8",
                         "className": "Class1"
-            "updatedAt": "2017-06-15T15:22:21.266Z",
+            },
             "hours": 2,
             "type": "Class",
             "__v": 0,
-            "createdAt": "2017-06-15T15:22:21.266Z",
-            "students": [
-                {
-                    "status": 1,
-                    "list": "593ce8a63077e15bf094f0c1"
-                }
-            ],
-            "users": [
-                {
-                    "status": 1,
-                    "list": "5908abfad4d25a79a80a9c53"
-                },
-                {
-                    "status": 0,
-                    "list": "593d30589ac96b19e0fbd6ef"
-                }
-            ],
             "date": "2017-01-05T00:00:00.000Z"
         }
     ]
@@ -131,12 +100,12 @@ Sample response:
 ***
 ## 4. GET a User's or Student's attendance
 API: 
- - `api/attendance/user/:userId/:dateStart-:dateEnd/:classId?` for user
- - `/api/attendance/student/:studentId/:dateStart-:dateEnd/:classId?` for student
+ - **GET** `http://localhost:3000/api/attendance/user/:userId/:dateStart-:dateEnd/:classId?` for user
+ - **GET** `http://localhost:3000/api/attendance/student/:studentId/:dateStart-:dateEnd/:classId?` for student
 
 ### Requirements
  1. Token in header. A tutor can only see his / her own attendance
- 2. Admins have no such restrictions
+ 2. Admins and above have no such restrictions
 
 ### Query Parameters
 
@@ -147,11 +116,11 @@ dateStart  | true    | Date to start searching (inclusive)
 dateEnd      | true    | Date to end the search (inclusive)
 userId or studentId | true | Query for the person's attendance
 
-Sample API: GET `api/attendance/user/12345/20170101-20170701` search for user `12345`'s attendance within that time period
+Sample API: **GET** `http://localhost:3000/api/attendance/user/12345/20170101-20170701` search for userId `12345`'s attendance within that time period
 ***
 Sample input: 
 ```
-api/attendance/user/5961f6a81efa9f1a21fd7187/20170101-20170707/59186dd287cd4c8cb8a277f8
+http://localhost:3000/api/attendance/user/5961f6a81efa9f1a21fd7187/20170101-20170707/59186dd287cd4c8cb8a277f8
 ```
 Sample Response:
 ```
@@ -197,7 +166,7 @@ The same goes for students
 
 ***
 ## 5. Get Class Attendance summary
-API: GET `/api/attendance/:classId/summary`
+API: GET `http://localhost:3000/api/attendance/:classId/summary`
 
 ### Query Params
 Parameter | Required | Description
@@ -206,10 +175,10 @@ classId   | true    | A specific class to search
 
 While the data might seem weird, it will be explained on how the data is exactly used.
 
-* Firstly, the start consists of the necessary statistics for the entire class, like the number of tutors and students as well as the student-tutor ratio.
+* Firstly, it consists of the necessary statistics for the entire class, like the number of tutors and students as well as the student-tutor ratio.
 * Next, the compiledStudent and compiledUser attendance are in the format of arrays of JSON. Each object contains the name, id, the individual attendance statistics like number of classes attended and percentage etc.
-* The details segment contains an array of a fixed length for all users and students. In this case is 6 since there are a total of 6 sessions held by that class. Regardless if one is part of that class or not, if they have some sort of attendance with it, even if it is just for 1 session, their details array will have length of 6.
-* Take the example of User1 below. The first 5 are numbers which denotes if he is absent or present. The last entry is a dash (-) symbolises that he is no longer in that class and thus having a dash. People who are added late would also see dashes in the early dates since one is not a class member at that time.
+* The details segment contains an array for all users and students. In this case is 6 since there are a total of 6 sessions held by that class. Regardless if one is part of that class or not, if they have some sort of attendance with it, even if it is just for 1 session, their details array will have length of 6.
+* Take the example of User1 below. The first 5 are numbers which denotes if he is absent or present. The last entry is a dash (-) symbolises that he is no longer in that class and thus having a dash. People who are added late would also see dashes in the earlier dates since one is not a class member at that time.
 * This format allows for easy sorting and eventually export to csv (future feature)
 * The last is attendanceDates, a compilation of all dates that the class took attendance. The dates are to be used as the headers of the table. The details of any user / tutor would contain the status corresponding to that date, placed at the body.
 ***
@@ -226,7 +195,7 @@ Sample response:
             "studentName": [
                 "Saitama.com"
             ],
-            "total": 5,
+            "total": 5, // In this case the total is 5 is because one of the dates is a PHoliday
             "attended": 4,
             "percentage": 0.8,
             "details": [
@@ -243,7 +212,7 @@ Sample response:
         {
             "userID": "5a16745e39225c42886ebf10",
             "userName": ["User1"],
-            "total": 4,
+            "total": 4, // Since 1 day is a PHol and the student left before the most recent attendance is taken
             "attended": 0,
             "percentage": 0,
             "details": [
@@ -309,8 +278,8 @@ Sample response:
 ```
 
 ***
-## 6. Get All Class Attendance summary (Awaiting PR but completed)
-API: GET `/api/attendance/summary/all`
+## 6. Get All Class Attendance summary
+API: **GET** `http://localhost:3000/api/attendance/summary/all`
 
 This works in a way requested in the docs. In the event that there are no users or students, the system will display 0 as a default value.
 ***
@@ -350,6 +319,45 @@ Sample response:
         }
     ]
 }
+```
+
+***
+## 7. View a single attendance information
+This function allows the full details of 1 single attendance to be called and viewed (while also allowing editing)
+
+API: **GET** `http://localhost:3000/api/attendance/:id`
+
+Sample URI:
+```
+http://localhost:3000/api/attendance/59662a143a8dff1add4e9ae1
+```
+
+Sample response:
+
+```
+{
+   "attendances":
+ {
+   "date":"2017-01-01T00:00:00.000Z",
+   "hours":0,
+   "classId":"59662a143a8dff1add4e9ae1",
+   "users":[{
+   		"list": "5908abfad4d25a79a80a9c53",
+   		"status": 0
+   }, {
+   	"list": "593d30589ac96b19e0fbd6ef",
+   	"status": 0
+   }, {
+   	"list": "5961f6a81efa9f1a21fd7187",
+   	"status": 0
+   }],
+   "students":[{
+   		"list": "593ce8a63077e15bf094f0c1",
+   		"status": 0
+   }],
+   "type": "PHoliday"
+  }
+ }
 ```
 
 
