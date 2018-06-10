@@ -1,4 +1,9 @@
-Student is a separate model from the users. Students does not have access to the management system. They are documents of students information which can be updated and changed by admin user.
+Student is a separate model from the users. Students does not have access to the management system. They are documents of students information which can be updated and changed by admin or above user.
+
+```
+Change log:
+1. None actually.
+```
 
 ## Student Schema
 
@@ -201,26 +206,70 @@ const StudentSchema = new Schema({
 This is to display all information of students. The students must have status `'Active'` and not `Deleted` or `Suspended`
 
 ### HTTP Request
-`GET http://localhost:3000/api/students`
+**GET** `http://localhost:3000/api/students`
 
-### Query Parameters
-Parameter | Required | Description
---------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
+### Response
+```json
+{
+    "students":[
+        {
+            "profile":{
+                "name":"seewithoutacdemicinfo",
+                "icNumber":"Certainlyafreshicnumberthatisnotduplicated",
+                "dob":"2017-07-01T16:00:00.000Z",
+                "gender":"M"
+            },
+            "_id":"597c76e16b88c64e1f01d3a6"
+        },
+        {
+            "profile":{
+                "name":"final",
+                "icNumber":"finalt",
+                "dob":"2017-07-08T16:00:00.000Z",
+                "gender":"M"
+            },
+            "_id":"597ca945b1e5100a320d289f"
+        },
+        {
+            "profile":{
+                "gender":"M",
+                "dob":"2017-07-29T15:29:11.643Z",
+                "icNumber":"dankemsfjkl",
+                "name":"newdank"
+            },
+            "_id":"597ca9dfb1e5100a320d28a1"
+        }
+    ]
+}
+```
 
+***
 ## 2. Get students that are not covered in Part 1
 
 This is to display all information of students. The students must have status other than `'Active'` such as `Deleted` or `Suspended`
 
 ### HTTP Request
-`GET http://localhost:3000/api/otherStudents`
+**GET** `http://localhost:3000/api/otherStudents`
 
-### Query Parameters
-Parameter | Required | Description
---------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
+### Response
+```json
+{
+    "students":[
+        {
+            "profile":{
+                "name":"addNew",
+                "icNumber":"Saass22D",
+                "dob":"2018-04-02T16:00:00.000Z",
+                "gender":"F"
+            },
+            "status":"Deleted",
+            "_id":"5ac4c511bd9e68308bcabdcd"
+        }
+    ]
+}
+```
 
-
+***
 ## 3. Get single student
 
 This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
@@ -228,20 +277,99 @@ This is to display the information of a single student. This is to reduce bandwi
 *Note: Populated classes would show their status as either `Active` or `Stopped`. Front end should proceed and sort them individually.
 
 ### HTTP Request
-`GET http://localhost:3000/api/students/:id`
+**GET** `http://localhost:3000/api/students/:id`
 
 ### Query Parameters
 Parameter | Required | Description
 --------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the student
 
+### Response
+```json
+{
+    "student":{
+        "profile":{
+            "name":"final",
+            "icNumber":"finalt",
+            "dob":"2017-07-08T16:00:00.000Z",
+            "address":"1",
+            "gender":"M",
+            "nationality":"1",
+            "classLevel":"1",
+            "schoolName":"1"
+        },
+        "father":{
+            "name":"1",
+            "icNumber":"1",
+            "nationality":"citizen",
+            "contactNumber":1,
+            "email":"1@3.2",
+            "occupation":"1",
+            "income":11
+        },
+        "mother":{
+            "name":"1",
+            "icNumber":"1",
+            "nationality":"citizen",
+            "contactNumber":1,
+            "email":"1@1.21",
+            "occupation":"1",
+            "income":1
+        },
+        "misc":{
+            "fas":[
+                "MOE",
+                "Mendaki"
+            ],
+            "tuition":[
+
+            ],
+            "academicInfo":[
+
+            ]
+        },
+        "admin":{
+
+        },
+        "classes":[
+            {
+                "status":"Active",
+                "_id":"598095aa9d45460de3767106",
+                "className":"16S67: DO NOT DELETED"
+            },
+            {
+                "status":"Active",
+                "_id":"5981d01d23b9b068b184dd0c",
+                "className":"dabj"
+            },
+            {
+                "status":"Active",
+                "_id":"5a8539855cb603284762bae5",
+                "className":"Testsss"
+            },
+            {
+                "status":"Active",
+                "_id":"5a8538d45cb603284762bae4",
+                "className":"Hawk Coy"
+            }
+        ],
+        "status":"Active",
+        "otherFamily":[
+
+        ],
+        "_id":"597ca945b1e5100a320d289f",
+        "__v":0
+    }
+}
+```
+
+***
 ## 4. Add student particulars
 
 This endpoint allows create student document. The default status of a student is `Active`
 
 ### HTTP Request
-`POST http://localhost:3000/api/students`
+**POST** `http://localhost:3000/api/students`
 
 ### Query Parameters
 
@@ -314,11 +442,11 @@ The full complete student model in JSON:
 This endpoint allows create and edit of student document.
 
 ### HTTP Request
-`PUT http://localhost:3000/api/students`
+**PUT** `http://localhost:3000/api/students`
 
 ### Query Parameters
 
-Refer to schema above and studentId and token. It has the exact same as student creation. Other than that, the field `status` is compulsory and additional
+Refer to schema above and studentId and token. It has the exact same as student creation.
 
 Sample:
 {
@@ -335,13 +463,12 @@ status: 'Suspended'
 This endpoint soft removes a student model. Moreover there are a few functions to be elaborated in the deletion process wiki.
 
 ### HTTP Request
-`DELETE http://localhost:3000/api/students`
+**DELETE** `http://localhost:3000/api/students`
 
 ### Query Parameters
 
 Parameter  | Required | Description
 ---------  | -------  | -----------
-token      | true     | Obtained from login or register.
 studentId  | true     | The _id of the student document.
 
 Sample: (JSON)
