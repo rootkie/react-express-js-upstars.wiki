@@ -2,6 +2,12 @@
 
 Users includes super admin, admin, advisors, volunteers. Basically anyone who has access to the back-end system. They are differentiated by the roles field which is returned when the user logs in. The permissions are role based and status based. A pending user technically does not have any permissions other than editing his own information and wait for approval. 
 
+```
+Change log:
+1. Change the default user status to "Unverfied"
+2. Moved some stuff from the DB.
+```
+
 ## User Schema
 ```javascript
 const UserSchema = new Schema({
@@ -241,7 +247,7 @@ const UserSchema = new Schema({
 
   status: {
     type: String,
-    default: 'Pending',
+    default: 'Unverified',
     required: true
   },
 
@@ -275,32 +281,66 @@ const UserSchema = new Schema({
     type: String
   },
 
-  resetPasswordExpires: {
-    type: Date
-  },
-
-  refreshToken: {
-    type: String
-  }
-
 }, {
   timestamps: true,
   minimize: false
 })
 ```
-**Note: the refresh token is not yet implemented. It is left in the database for future use**
+
 ***
 ## 1. Get all users
 
 This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`.
 
 ### HTTP Request
-`GET http://localhost:3000/api/users`
+**GET** `http://localhost:3000/api/users`
 
-### Query Parameters
-Parameter | Required | Description
---------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
+### Response
+```json
+{
+    "users":[
+        {
+            "profile":{
+                "name":"Admin",
+                "gender":"M",
+                "dob":"1970-01-01T00:00:00.123Z",
+                "nric":"S1102s"
+            },
+            "status":"Active",
+            "roles":[
+                "SuperAdmin"
+            ],
+            "_id":"59c65c7d860b5d3fce0096b2"
+        },
+        {
+            "profile":{
+                "name":"User1",
+                "gender":"M",
+                "dob":"1970-01-01T05:36:10.101Z",
+                "nric":"S1102s"
+            },
+            "status":"Active",
+            "roles":[
+                "Tutor"
+            ],
+            "_id":"5aaa379e5cb603284762bae6"
+        },
+        {
+            "profile":{
+                "name":"User2",
+                "gender":"M",
+                "dob":"1970-01-01T05:36:10.101Z",
+                "nric":"S1102s"
+            },
+            "status":"Active",
+            "roles":[
+                "Tutor"
+            ],
+            "_id":"5aaa38555cb603284762bae7"
+        }
+    ]
+}
+```
 
 ***
 ## 2. Get single user
@@ -312,13 +352,89 @@ This is to display the information of a single user. This is to reduce bandwidth
 * The populated classes (if any) would show the status of the class as either `Active` or `Stopped`
 
 ### HTTP Request
-`GET http://localhost:3000/api/users/:id`
+**GET** `http://localhost:3000/api/users/:id`
 
 ### Query Parameters
 Parameter | Required | Description
 --------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
 id        | true    | _id of the user
+
+### Response
+```json
+{
+    "user":{
+        "profile":{
+            "name":"Won Y.K.",
+            "gender":"M",
+            "nric":"S9922222D",
+            "address":"Blk 892",
+            "postalCode":730000,
+            "handphone":84241313,
+            "homephone":63326622,
+            "schoolClass":"NS 1-1",
+            "schoolLevel":"143"
+        },
+        "father":{
+
+        },
+        "mother":{
+
+        },
+        "misc":{
+            "hobbies":[
+
+            ],
+            "formalEducation":[
+
+            ],
+            "coursesSeminar":[
+
+            ],
+            "achievements":[
+
+            ],
+            "cca":[
+
+            ],
+            "cip":[
+
+            ],
+            "workInternExp":[
+
+            ],
+            "competence":[
+                {
+                    "languages":[
+                        ""
+                    ],
+                    "subjects":[
+                        ""
+                    ],
+                    "interests":[
+                        ""
+                    ]
+                }
+            ]
+        },
+        "admin":{
+        },
+        "preferredTimeSlot":[
+            "Monday 7-9.30pm",
+            "Tuesday 7-9.30pm"
+        ],
+        "status":"Active",
+        "roles":[
+            "Tutor"
+        ],
+        "classes":[
+
+        ],
+        "_id":"5b1caa7a5da815767b0a6be1",
+        "exitDate":"2018-11-23T16:00:00.000Z",
+        "__v":0
+    }
+}
+```
 
 ## 3. Edit user particulars
 
@@ -358,16 +474,12 @@ id        | true    | _id of the user
 ```
 
 ### HTTP Request
-`POST http://localhost:3000/api/users`
+**POST** `http://localhost:3000/api/users`
 
-### Query Parameters
-
-Refer to schema above and remember your token
-
-
+***
 ## 4. Change Password
 
-This endpoint allows user to change his/her own password.
+This endpoint allows user to change his/her own password. Similarly, passwords need to have a length of at least 6 characters.
 
 ### HTTP Request
 `POST http://localhost:3000/api/users/changePassword`
@@ -375,13 +487,11 @@ This endpoint allows user to change his/her own password.
 ### Query Parameters
 Parameter | Required | Description
 --------- | ------- | -----------
-token     | true    | Obtained from login or register. Place in x-access-token header
 userId    | true    | _id of the user
 oldPassword| true   | The old password of the user to authenticate the user
 newPassword| true   | The new password to be set for the user
 
 ***
-
 ## 5. Delete users' own personal account
 This API allows users to delete their account in times they feel they want to either recreate a new account or to shut down the account permanently.
 
