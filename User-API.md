@@ -6,6 +6,9 @@ Users includes super admin, admin, advisors, volunteers. Basically anyone who ha
 Change log:
 1. Change the default user status to "Unverfied"
 2. Moved some stuff from the DB.
+(v0.2.0-beta)
+3. Added indexing to user name
+4. Added real-time API to searching user's name
 ```
 
 ## User Schema
@@ -26,7 +29,8 @@ const UserSchema = new Schema({
     name: {
       type: String,
       trim: true,
-      required: true
+      required: true,
+      index: true
     },
 
     dob: {
@@ -501,3 +505,25 @@ This API allows users to delete their account in times they feel they want to ei
 	"userId": "5a23e690f99e7538b49c5169"
 }
 ```
+***
+## 6. Get User based on names (Responsive - NEW)
+
+This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`. This function is **Case Insensitive**
+
+### HTTP Request
+**GET** `http://localhost:3000/api/usersResponsive/:name`
+
+### Response (Example name === 'a')
+```json
+{
+    "users":[
+        {
+            "profile":{
+                "name":"Admin"
+            },
+            "_id":"59c65c7d860b5d3fce0096b2"
+        }
+    ]
+}
+```
+
