@@ -12,9 +12,3 @@
 
 + Examples
     + [Deletion Process](https://github.com/rootkie/react-express-js-upstars/wiki/Deletion-Process)
-+ Errors (TBC later)
-    + 404
-    + 403
-    + 401
-    + 500
-    + 409
