@@ -6,6 +6,8 @@ Change log:
 2. Change password is moved to auth wiki page.
 3. Admin creation of special accounts are removed. Instead, they are expected to create via conventional methods 
    and simply change the status and roles to the necessary ones.
+(v0.2.0-beta)
+4. Added User Responsive Search for all the different status
 ```
 
 ## 1. Change user status and roles
@@ -84,3 +86,37 @@ The superAdmin might want to perform a large deletion.
 ```
 
 The response would tell you the number that is successfully deleted. If a deletion request is sent to an already "deleted" user, the next request would have a response that the user requested does not exist.
+
+***
+## 5. Get All Users based on name search (Responsive - NEW)
+This endpoints retrieve the users list for admin to perform further actions respectively based on name searched. This function is **Case Insensitive**
+
+**GET** `http://localhost:3000/api/admin/search/:name`
+
+### Response (Example name === '')
+```json
+{
+    "pendingMatched":[
+
+    ],
+    "activeMatched":[
+        {
+            "profile":{
+                "name":"Admin"
+            },
+            "status":"Active",
+            "roles":[
+                "SuperAdmin"
+            ],
+            "_id":"59c65c7d860b5d3fce0096b2"
+        }
+    ],
+    "suspendedMatched":[
+
+    ],
+    "deletedMatched":[
+
+    ]
+}
+```
+
