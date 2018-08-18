@@ -2,7 +2,8 @@ Student is a separate model from the users. Students does not have access to the
 
 ```
 Change log:
-1. None actually.
+1. Added 2 responsive API routes for students (Active) and otherStudents (other status)
+2. Change Models to allow indexing for important details
 ```
 
 ## Student Schema
@@ -13,7 +14,8 @@ const StudentSchema = new Schema({
     name: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      index: true
     },
 
     icNumber: {
@@ -475,5 +477,48 @@ Sample: (JSON)
 ```
 {
 	"studentId": ["5a124ef40b71de2444f5e55c", "5a124ef40b71de2444f5e55a", "and many more..."]
+}
+```
+***
+## 7. Get students (Responsive - NEW)
+
+This is to display specific information of students whose name are searched in real-time. The students must have status `'Active'` and not `Deleted` or `Suspended`. This function is **Case Insensitive**.
+
+### HTTP Request
+**GET** `http://localhost:3000/api/studentsResponsive/:name`
+
+### Response (Example of searching name === 'se')
+```json
+{
+    "studentsFiltered":[
+        {
+            "profile":{
+                "name":"seewithoutacdemicinfo"
+            },
+            "_id":"597c76e16b88c64e1f01d3a6"
+        }
+    ]
+}
+```
+
+***
+## 8. Get otherStudents (Responsive - NEW)
+
+This is to display specific information of students whose name are searched in real-time. The students must have status not equal to `'Active'` such as `Deleted` or `Suspended`. This function is **Case Insensitive**.
+
+### HTTP Request
+**GET** `http://localhost:3000/api/otherStudentsResponsive/:name`
+
+### Response (Example of searching name === 'a')
+```json
+{
+    "studentsFiltered":[
+        {
+            "profile":{
+                "name":"Andy Chan"
+            },
+            "_id":"5ac4c511bd9e68308bcabdcd"
+        }
+    ]
 }
 ```
