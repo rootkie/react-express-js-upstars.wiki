@@ -15,4 +15,6 @@
 
 + Tutorials
     + [.env](https://github.com/rootkie/react-express-js-upstars/wiki/dotENV-tutorial)
+    + [Testing](https://github.com/rootkie/react-express-js-upstars/wiki/Testing-Guide)
+
 
