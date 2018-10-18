@@ -13,4 +13,4 @@ The main reason is security issues since posting the sensitive data is not an op
 You could attempt to create your own accounts to obtain these secrets for testing. You will need:
 1. Captcha (Google)
 2. Gmail (Google)
-3. Etheral Mail (Nodemailer for testing and development)
+3. Ethereal Mail (Nodemailer for testing and development)
