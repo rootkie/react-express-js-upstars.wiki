@@ -1,12 +1,19 @@
 ## Introduction
 This tutorial provides details on how the database is mutated during the whole testing process in series accordingly. For development purposes, you could refer to these to make changes.
 
+```
+Change log for this page:
+1. Edited the routes for the tests regarding reCaptcha
+2. Added tests for cloning of classes
+(v0.5.0-beta)
+```
+
 ## Change log
 ### AuthController.js (testing auth related API mostly without token)
 1. Create user `testuser10@upstars.com`
-- [x] **testing user registration > bypass captcha in these tests > registration working**
+- [x] **testing user registration > registration working**
 2. `testuser6@upstars.com` deleted account recreated
-- [x] **testing user registration > bypass captcha in these tests > Recreating new account for deleted users**
+- [x] **testing user registration > Recreating new account for deleted users**
 3. `testuser5@upstars.com` status from _Unverified_ to _Pending_ 
 - [x] **verify email address exist using links > verify email using a valid token**
 4. `testuser3@upstars.com` password change request
@@ -46,9 +53,9 @@ This tutorial provides details on how the database is mutated during the whole t
 
 ### Student-side APIs (testing student side APIs)
 1. Created new student "Lee Huu Min"
-- [x] **adding student API > bypass captcha, registration success**
+- [x] **adding student API > registration success**
 2. Admin create another student "Lao Shu Min"
-- [x] **admin API to add student > bypass captcha, registration success**
+- [x] **admin API to add student > registration success**
 3. Delete "Lingxin Long" from "Upstars Class A 2018"
 - [x] **deleting students from a class > correct parameters returns success**
 4. Add non-existent student to class A
@@ -67,3 +74,7 @@ This tutorial provides details on how the database is mutated during the whole t
 - [x] **add attendance for a class > editing an attendance works**
 3. Delete one of the attendance
 - [x] **deleting attendance > proper token returns success**
+
+### Misc (testing stats and misc related APIs)
+1. Cloned Class B
+- [x] **cloning a new class > proper classId returns success**
