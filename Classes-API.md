@@ -10,8 +10,7 @@ Change log:
 1. More filtering for getAll function in classes. Refer to it for more information.
 2. Added Status for classes.
 3. Remove support for external users, since they might as well be a user with less permissions.
-(0.5.0-beta)
-4. Added ability to clone a class as required by the organisation
+4. Removed Documentation for External Personnel related APIs.
 ```
 
 ## Class Schema
@@ -294,59 +293,7 @@ Parameter  | Required | Description
 classId    | true     | The _id of the class.
 userIds    | true     | The ids of the user. (refer to top, similar to studentids)
 
-## 9. Assign External Personnel To Class (NOT USED, likely to be deprecated)
-
-This end point allows you to create or edit an existing external personnel and adding them to a class.
-
-### Sample Input
-
-```json
-{
-    "classId":"59098787aa54171143d3f3ae",
-    "name":"jon snow",
-    "nric":"s0987654334567G",
-    "organisation":"night watch",
-    "nameOfRelatedPersonnel":"sansa stark",
-    "relationTo":"Student"
-}
-```
-### HTTP Request
-**POST** `http://localhost:3000/api/external/class`
-
-Parameter  | Required | Description
----------  | -------  | -----------
-token      | true     | Obtained from login or register.
-classId    | true     | The _id of the class.
-name       | true     | The name of the external personnel
-nric       | true     | The NRIC of the external personnel. It has to be unique.
-organisation| false   | The organisation the person represent.
-relationTo | false    | Student or Volunteer or ""
-nameOfRelatedPersonnel| false | The name of the person that is related to the external personnel
-
-
-## 10. Remove External Personnel From Class (NOT USED, likely to be deprecated)
-
-This end point allows you to remove an external personnel from the class. Note this does not delete the information of the external personnel.
-
-### Sample Input
-
-```json
-{
-    "classId":"59098787aa54171143d3f3ae",
-    "externalId":"596d892031d23ba8ca74f3a7"
-}
-```
-
-### HTTP Request
-**DELETE** `http://localhost:3000/api/external/class`
-
-Parameter  | Required | Description
----------  | -------  | -----------
-token      | true     | Obtained from login or register.
-classId    | true     | The _id of the class.
-externalId | true     | The _id of the external personnel (NOT NRIC)
-
-## 11. Delete Class (Soft delete)
+## 9. Delete Class (Soft delete)
 There are only soft delete function. This function allows for mass deletion of class by simply keying in an array of classes. Their individual status would be changed to `'Stopped'`
 
 ### Request
@@ -358,10 +305,3 @@ There are only soft delete function. This function allows for mass deletion of c
 
 ### Request API
 **DELETE** `http://localhost:3000/api/class`
-
-## 12. Clone a Class
-
-This API allows an admin to clone a class in a new year. The class will be quick and automatically adds a "Clone" word at the back of the class name. The admin will then receive a link to visit and update the class accordingly.
-
-### HTTP Request
-**GET** `http://localhost:3000/api/class/clone/:id`
