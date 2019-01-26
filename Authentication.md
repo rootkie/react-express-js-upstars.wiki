@@ -4,6 +4,8 @@ Change log:
 2. Login process checks are more stringent. Access tokens now expire in 30 minutes.
 3. The token check API is now refined.
 4. Added API for changepassword, resetpassword, verifyEmail and refresh (token)
+(v0.5.0-beta)
+5. Added ability to request for new verification link for email.
 ```
 
 ## 1. Registration
@@ -180,3 +182,21 @@ This shows an example of a working token
   "token": "eyjH...(trunc)" // or null if status is false
 }
 ```
+
+## 7. New Verification Link
+Calling this API with the correct parameters will send the user a new email with the link to verify his / her email. Both the email address and the NRIC needs to be correct for the email to send, of which if any of them is inaccurate, the user will not receive any emails.
+
+Also, the user must have a status of `Unverified`.
+
+### HTTP Request
+**POST** `http://localhost:3000/api/link`
+
+### Query Parameter
+Parameter | Required | Description
+--------- | ------- | -----------
+email     | true    | The user's email
+nric      | true    | The user's NRIC
+
+### Response
+The response is always empty should both fields are provided regardless of accuracy. This is to protect the confidentiality of the User's account.
+
