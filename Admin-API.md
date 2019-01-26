@@ -8,6 +8,8 @@ Change log:
    and simply change the status and roles to the necessary ones.
 (v0.2.0-beta)
 4. Added User Responsive Search for all the different status
+(v0.5.0-beta)
+5. Added ability to clone a class as required by the organisation
 ```
 
 ## 1. Change user status and roles
@@ -16,7 +18,7 @@ Change log:
 
 2. API could permit one to change User Status to and fro `Suspended` and `Deleted`. For mass deletion for spring cleaning, please use the [DELETE API](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API/_edit#mass-deletion-of-users). This API is available as a tick and delete option on the **volunteer view page** of the admin panel.
 
-3. It is to note that similar to volunteer delete, **all status other than Active** will render the volunteer's name to be removed from all classes. However, under the _Profile_ page, he has that class as a record, allowing him to be **automatically re-added when the status changes back to Active**.
+3. It is to note that similar to volunteer delete, **all status other than Active** will remove the volunteer's name from all classes. However, under the _Profile_ page, he still has that classID as a record, allowing him to be **automatically re-added when the status changes back to Active**.
 
 ### HTTP Request
 **POST** `http://localhost:3000/api/admin/userStatusPermissions`
@@ -88,12 +90,12 @@ The superAdmin might want to perform a large deletion.
 The response would tell you the number that is successfully deleted. If a deletion request is sent to an already "deleted" user, the next request would have a response that the user requested does not exist.
 
 ***
-## 5. Get All Users based on name search (Responsive - NEW)
+## 5. Get All Users based on name search (Responsive)
 This endpoints retrieve the users list for admin to perform further actions respectively based on name searched. This function is **Case Insensitive**
 
 **GET** `http://localhost:3000/api/admin/search/:name`
 
-### Response (Example name === '')
+### Response (Example name === 'Admin')
 ```json
 {
     "pendingMatched":[
@@ -119,4 +121,11 @@ This endpoints retrieve the users list for admin to perform further actions resp
     ]
 }
 ```
+
+## 6. Clone a Class
+
+This API allows an admin to clone a class in a new year. The class will be quick and automatically adds a "Clone" word at the back of the class name. The admin will then receive a link to visit and update the class accordingly.
+
+### HTTP Request
+**GET** `http://localhost:3000/api/class/clone/:id`
 
