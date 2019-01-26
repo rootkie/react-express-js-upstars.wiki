@@ -4,7 +4,7 @@ Users includes super admin, admin, advisors, volunteers. Basically anyone who ha
 
 ```
 Change log:
-1. Change the default user status to "Unverfied"
+1. Change the default user status to "Unverified"
 2. Moved some stuff from the DB.
 (v0.2.0-beta)
 3. Added indexing to user name
