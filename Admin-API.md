@@ -10,6 +10,8 @@ Change log:
 4. Added User Responsive Search for all the different status
 (v0.5.0-beta)
 5. Added ability to clone a class as required by the organisation
+(v0.6.0-beta)
+6. Aligns to new Schemas. The response will differ from older patch.
 ```
 
 ## 1. Change user status and roles
@@ -46,9 +48,7 @@ newRoles  | false   | An array of roles. Possible roles: [Superadmin, Admin, Men
             "roles": [
                 "Tutor"
             ],
-            "profile": {
-                "name": "Batman1"
-            },
+            "name": "Batman1",
             "status": "Pending"
         {
             "_id": "5a23e392c69db63be4984cc7",
@@ -56,9 +56,7 @@ newRoles  | false   | An array of roles. Possible roles: [Superadmin, Admin, Men
             "roles": [
                 "Tutor"
             ],
-            "profile": {
-                "name": "Batman2"
-            },
+            "name": "Batman2",
             "status": "Pending"
         }
     ]
@@ -98,27 +96,19 @@ This endpoints retrieve the users list for admin to perform further actions resp
 ### Response (Example name === 'Admin')
 ```json
 {
-    "pendingMatched":[
-
-    ],
-    "activeMatched":[
+    "pendingMatched": [],
+    "activeMatched": [
         {
-            "profile":{
-                "name":"Admin"
-            },
-            "status":"Active",
-            "roles":[
+            "name": "Admin",
+            "status": "Active",
+            "roles": [
                 "SuperAdmin"
             ],
-            "_id":"59c65c7d860b5d3fce0096b2"
+            "_id": "59c65c7d860b5d3fce0096b2"
         }
     ],
-    "suspendedMatched":[
-
-    ],
-    "deletedMatched":[
-
-    ]
+    "suspendedMatched": [],
+    "deletedMatched": []
 }
 ```
 
@@ -129,3 +119,5 @@ This API allows an admin to clone a class in a new year. The class will be quick
 ### HTTP Request
 **GET** `http://localhost:3000/api/class/clone/:id`
 
+
+***
