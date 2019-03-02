@@ -2,6 +2,8 @@
 Change log:
 1. Removed a lot of unnecessary data response since front end does not require it.
 2. Added ability to view the info of one single attendance via its ID
+(v0.6.0-beta)
+3. The response aligns to the new DB schema
 ```
 
 ## 1. Add / Edit Attendance
@@ -15,17 +17,17 @@ Sample Input:
    "hours":0,
    "classId":"59662a143a8dff1add4e9ae1",
    "users":[{
-   		"list": "5908abfad4d25a79a80a9c53",
+   		"user": "5908abfad4d25a79a80a9c53",
    		"status": 0
    }, {
-   	"list": "593d30589ac96b19e0fbd6ef",
+   	"user": "593d30589ac96b19e0fbd6ef",
    	"status": 0
    }, {
-   	"list": "5961f6a81efa9f1a21fd7187",
+   	"user": "5961f6a81efa9f1a21fd7187",
    	"status": 0
    }],
    "students":[{
-   		"list": "593ce8a63077e15bf094f0c1",
+   		"student": "593ce8a63077e15bf094f0c1",
    		"status": 0
    }],
    "type": "PHoliday"
@@ -35,7 +37,7 @@ Sample response:
 
 ```
 {
-    "status": "success"
+    "attendanceId": "5b97b8f2adfb2e018c64d372"
 }
 ```
 
@@ -52,14 +54,7 @@ Sample input:
     "classId": "59186dd287cd4c8cb8a277f8"
 }
 ```
-
-Sample response:
-
-```
-{
-    "status": "success"
-}
-```
+This API only returns an empty object as a response.
 
 ***
 ## 3. Get Attendance for ADMIN and SUPERADMIN
@@ -73,14 +68,13 @@ classId   | optional    | Any specific class to search
 dateStart  | optional    | Date to start searching (inclusive)
 dateEnd      | optional    | Date to end the search (inclusive) 
 
-1. `http://localhost:3000/api/attendance/class/dateStart/20170101/dateEnd`. This searches for attendance after 2017-01-01 in all classes.
-2. `http://localhost:3000/api/attendance/class/12345/dateStart/20170101/dateEnd/20170701` searches for attendance in classId `12345` after 2017-01-01 and before 2017-07-01
-3. `http://localhost:3000/api/attendance/class/dateStart/dateEnd` returns every single attendance (limits to 200)
+1. `http://localhost:3000/api/attendance/class/dateStart/01012019/dateEnd`. This searches for attendance after 1st Jan 2019 in all classes.
+2. `http://localhost:3000/api/attendance/class/12345/dateStart/01012019/dateEnd/01072019` searches for attendance in classId `12345` after 1st Jan 2019 and before 1st July 2019 (both inclusive)
+3. `http://localhost:3000/api/attendance/class/dateStart/dateEnd` returns every single attendance available (limits to 200 max)
 
 Sample response: 
 ```
 {
-    "status": "success",
     "foundAttendances": [
         {
             "_id": "5942a62d79a6570b0c0cb923",
@@ -91,7 +85,7 @@ Sample response:
             "hours": 2,
             "type": "Class",
             "__v": 0,
-            "date": "2017-01-05T00:00:00.000Z"
+            "date": "2019-01-05T00:00:00.000Z"
         }
     ]
 }
@@ -116,23 +110,22 @@ dateStart  | true    | Date to start searching (inclusive)
 dateEnd      | true    | Date to end the search (inclusive)
 userId or studentId | true | Query for the person's attendance
 
-Sample API: **GET** `http://localhost:3000/api/attendance/user/12345/20170101-20170701` search for userId `12345`'s attendance within that time period
+Sample API: **GET** `http://localhost:3000/api/attendance/user/12345/01012019-01072019` search for userId `12345`'s attendance within that time period
 ***
 Sample input: 
 ```
-http://localhost:3000/api/attendance/user/5961f6a81efa9f1a21fd7187/20170101-20170707/59186dd287cd4c8cb8a277f8
+http://localhost:3000/api/attendance/user/5961f6a81efa9f1a21fd7187/01012018-01072018/59186dd287cd4c8cb8a277f8
 ```
 Sample Response:
 ```
 {
-    "status": "success",
     "attendances": [
         {
             "_id": "5961f6a81efa9f1a21fd7187",
             "userAttendance": [
                 {
                     "status": 1,
-                    "date": "2017-02-11T00:00:00.000Z",
+                    "date": "2018-02-11T00:00:00.000Z",
                     "duration": 5,
                     "classType": "Class",
                     "className": ["Class1"],
@@ -140,14 +133,14 @@ Sample Response:
                 },
                 {
                     "status": 1,
-                    "date": "2017-01-11T00:00:00.000Z",
+                    "date": "2018-01-11T00:00:00.000Z",
                     "duration": 0,
                     "classType": "PHoliday",
                     "className": ["Class1"],
                     "classId": ["59186dd287cd4c8cb8a277f8"]
                 },
                 {
-                    "date": "2017-01-07T00:00:00.000Z",
+                    "date": "2018-01-07T00:00:00.000Z",
                     "duration": 5,
                     "classType": "Class",
                     "className": ["Class1"],
@@ -185,7 +178,6 @@ While the data might seem weird, it will be explained on how the data is exactly
 Sample response:
 ```
 {
-    "status": "success",
     "studentNumber": 1,
     "tutorNumber": 2,
     "studentTutorRatio": 0.5,
@@ -193,7 +185,7 @@ Sample response:
         {
             "studentID": "5a124ef40b71de2444f5e55b",
             "studentName": [
-                "Saitama.com"
+                "Saitama"
             ],
             "total": 5, // In this case the total is 5 is because one of the dates is a PHoliday
             "attended": 4,
@@ -246,32 +238,32 @@ Sample response:
         {
             "_id": "5a16c72c4125cf6f54377798",
             "type": "Class",
-            "date": "1970-01-01T05:36:10.111Z"
+            "date": "2018-01-01T05:36:10.111Z"
         },
         {
             "_id": "5a16c7494125cf6f543777a1",
             "type": "Class",
-            "date": "1970-01-01T05:36:10.112Z"
+            "date": "2018-01-01T05:36:10.112Z"
         },
         {
             "_id": "5a17b84cde21e4cb7dd98460",
             "type": "Class",
-            "date": "1970-01-01T05:36:10.113Z"
+            "date": "2018-01-01T05:36:10.113Z"
         },
         {
             "_id": "5a4cdc72e31476039ccc7251",
             "type": "Class",
-            "date": "2017-12-17T16:00:00.000Z"
+            "date": "2018-12-17T16:00:00.000Z"
         },
         {
             "_id": "5a460aac87c5e702c3afd8c9",
             "type": "PHoliday",
-            "date": "2017-12-21T16:00:00.000Z"
+            "date": "2018-12-21T16:00:00.000Z"
         },
         {
             "_id": "5a44f38f87b57fd0135c04c6",
             "type": "Class",
-            "date": "2017-12-28T13:36:19.000Z"
+            "date": "2018-12-28T13:36:19.000Z"
         }
     ]
 }
@@ -342,22 +334,20 @@ Sample response:
    "hours":0,
    "classId":"59662a143a8dff1add4e9ae1",
    "users":[{
-   		"list": "5908abfad4d25a79a80a9c53",
+   		"user": "5908abfad4d25a79a80a9c53",
    		"status": 0
    }, {
-   	"list": "593d30589ac96b19e0fbd6ef",
+   	"user": "593d30589ac96b19e0fbd6ef",
    	"status": 0
    }, {
-   	"list": "5961f6a81efa9f1a21fd7187",
+   	"user": "5961f6a81efa9f1a21fd7187",
    	"status": 0
    }],
    "students":[{
-   		"list": "593ce8a63077e15bf094f0c1",
+   		"student": "593ce8a63077e15bf094f0c1",
    		"status": 0
    }],
    "type": "PHoliday"
   }
  }
 ```
-
-
