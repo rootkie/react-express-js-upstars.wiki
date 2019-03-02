@@ -6,25 +6,21 @@ Change log:
 4. Added API for changepassword, resetpassword, verifyEmail and refresh (token)
 (v0.5.0-beta)
 5. Added ability to request for new verification link for email.
+(v0.6.0-beta)
+6. Changed the response to fit the new schema designs
 ```
 
 ## 1. Registration
 
 * Password must be longer than 6 characters
 * Email must be unique
-* Accounts with `status: 'Deleted'` will then be permanently deleted. This process occurs as the account email and password are changed to a random string. User is recreated while registration as the email used is no longer a duplicate. Permanently deleted accounts that has email of string in format: `{true random 8 characters string}deleted{id}@upstars.com` cannot not be edited.
+* Accounts with `status: 'Deleted'` will then be permanently deleted. This process occurs as the account email and password are changed to a random string. User can be recreated as the email used is no longer a duplicate. Permanently deleted accounts that has email of string in format: `${true random 8 characters string}deleted${id}@upstars.com` and cannot not be edited.
 * An email will be sent to the user based on the email for them to verify their account. Once verified, their status will be changed to "Pending" from "Unverified"
 
-> Sample response:
-
-```
-{
-  "token": "eyJhbGciO...(truncated)",
-  "refresh":"eyJ...(truncated)"
-}
-```
 ### HTTP Request
-**Note: Please send the token only through using special headers: Cache-Control: no-cache** and **Pragma: no-cache**
+**Note: ~~Please send the token only through using special headers: Cache-Control: no-cache** and **Pragma: no-cache**~~ 
+
+Edit: Helmet package automatically ensures this is performed on every API call.
 
 **POST** `http://localhost:3000/api/register`
 
@@ -33,30 +29,30 @@ Change log:
 Sample JSON:
 
 ```
-{	
-	"email": "windows2@gmail.com",
-	"password": "password",
-	"profile": {
-		"name": "John Titor",
-		"gender": "M",
-		"dob": 20202002,
-		"nationality": "SG",
-		"nric": "T028281H",
-		"address": "123 TKK 456",
-		"postalCode": 123123,
-		"homephone": 999999,
-		"handphone": 999999,
-		"schoolName": "ProSchool",
-		"schoolClass": "18S77",
-		"schoolLevel": "Secondary"
-	},
-	"commencementDate": 20180101,
-	"exitDate": 20180701,
-	"preferredTimeSlot": "Everyday"
+{
+    "email": "testuser2@upstars.com",
+    "name": "Test User",
+    "gender": "M",
+    "dob": "2004-03-09T16:00:00.000Z",
+    "nationality": "singaporean",
+    "nric": "T0423783D",
+    "address": "Upstars Block 999 #13-902",
+    "postalCode": 654999,
+    "homephone": 63846358,
+    "handphone": 94562395,
+    "schoolClass": "Sec 2-5",
+    "schoolLevel": "Upstars Secondary",
+    "password": "password",
+    "commencementDate": "2018-09-25T12:53:52+00:00",
+    "exitDate": "2018-10-25T12:53:52+00:00",
+    "preferredTimeSlot": [
+        "Tuesday 7-9.30pm"
+    ],
+    "captchaCode": "abc...(truncated)"
 }
 ```
 
-*Note: This is the minimum to fill up a model without prompting a failure response or error. One will fill in the minimum level during registration to ease the process and to fill in the remaining at a later stage
+*Note: One will fill in the minimum amount of information during registration to ease the process and to fill in the remaining at a later stage once their account is approved and set to Active.
 
 ***
 ## 2. Login
@@ -95,7 +91,7 @@ The following example shows how a response would be like if the user has a bad t
 
 ```
 {
-  "auth": "Status", // (Note: **false** in this case)
+  "auth": "_Status_", // (Note: **false** in this case)
   "name": null,
   "roles": null,
   "_id": null,
@@ -110,15 +106,14 @@ The following example shows how a response would be like if the user has a bad t
 ### Query Parameters
 Set header **x-access-token** value with the token you want to check.
 
-
 ***
 ## 4. Forget password
 
 The forget Password function is included in the login page. This is different from the "Change Password" function that is also available to users. The difference being this does not require the `x-access-token` to be sent for verification as well as old passwords.
 
 * Suspended or Deleted users cannot reset their passwords.
-* If email or nric does not tally, the user simply cannot change password.
-* A 15 character true random string will be stored in the DB called the resetPasswordToken. It is also included in the email for the reset password link embedded for further verifcation.
+* If email or nric does not tally, the user cannot change password.
+* A 15 character true random string will be stored in the DB called the resetPasswordToken. It is also included in the email for the reset password link embedded for further verification.
 
 ### HTTP Request
 **POST** `http://localhost:3000/api/changepassword`
