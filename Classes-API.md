@@ -1,9 +1,6 @@
 # Classes
 Most of the end points here need a token.
-
-Token can be stored in request body using json `{ "token":"jsadifjiasdjifjdsi" }`.
-
-token can be stored in `x-access-token:jsadifjiasdjifjdsi` header as well.
+Token can be stored only in `x-access-token:jsadifjiasdjifjdsi` header as well.
 
 ```
 Change log:
@@ -11,6 +8,8 @@ Change log:
 2. Added Status for classes.
 3. Remove support for external users, since they might as well be a user with less permissions.
 4. Removed Documentation for External Personnel related APIs.
+(v0.6.0-beta)
+5. x-access-tokens can only be submitted through the REQUEST headers ONLY.
 ```
 
 ## Class Schema
@@ -72,7 +71,7 @@ This end point retrieves all classes with all information and the newly created 
             "_id":"5a8538d45cb603284762bae4",
             "className":"Hawk Coy",
             "classType":"Tuition",
-            "venue":"BMTC Sch 2",
+            "venue":"UPStars Class 2",
             "dayAndTime":"Everyday",
             "__v":0
         },
@@ -81,8 +80,8 @@ This end point retrieves all classes with all information and the newly created 
             "_id":"5a8539855cb603284762bae5",
             "className":"Testsss",
             "classType":"Tuition",
-            "venue":"s",
-            "dayAndTime":"sss",
+            "venue":"singapore upstars lv 2",
+            "dayAndTime":"Friday 2pm",
             "__v":0
         }
     ],
@@ -106,32 +105,28 @@ id        | true    | The id of the class you are querying
 ### Sample Response
 ```
 {
-    "class":{
-        "students":[
+    "class": {
+        "students": [
             {
-                "profile":{
-                    "name":"final"
-                },
-                "_id":"597ca945b1e5100a320d289f"
+                "name": "final",
+                "_id": "597ca945b1e5100a320d289f"
             }
         ],
-        "users":[
+        "users": [
             {
-                "profile":{
-                    "name":"Admin"
-                },
-                "_id":"59c65c7d860b5d3fce0096b2"
+                "name": "Admin",
+                "_id": "59c65c7d860b5d3fce0096b2"
             }
         ],
-        "externalPersonnel":[],
-        "status":"Active",
-        "_id":"5a8539855cb603284762bae5",
-        "className":"Testsss",
-        "classType":"Tuition",
-        "venue":"s",
-        "dayAndTime":"sss",
-        "startDate":"2018-02-17T07:40:16.000Z",
-        "__v":0
+        "externalPersonnel": [],
+        "status": "Active",
+        "_id": "5a8539855cb603284762bae5",
+        "className": "Testsss",
+        "classType": "Tuition",
+        "venue": "singapore upstars lv 2",
+        "dayAndTime": "Friday 2pm",
+        "startDate": "2018-02-17T07:40:16.000Z",
+        "__v": 0
     }
 }
 ```
@@ -146,7 +141,7 @@ This end point allows you to add a class. The className and dayAndTime has to be
 {
     "className":"Math Class batch 72th 2018",
     "classType":"Tuition",
-    "venue":"somewhere",
+    "venue":"somewhere lv 3 rm 1",
     "dayAndTime":"wednesday",
     "startDate":"2017-07-03T16:00:00.000Z"
 }
@@ -305,3 +300,6 @@ There are only soft delete function. This function allows for mass deletion of c
 
 ### Request API
 **DELETE** `http://localhost:3000/api/class`
+
+## 10 Cloning of Class
+Refer to the Wiki on [Admin Related APIs #6](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#6-clone-a-class)
