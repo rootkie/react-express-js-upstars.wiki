@@ -18,7 +18,7 @@ Change log:
 * An email will be sent to the user based on the email for them to verify their account. Once verified, their status will be changed to "Pending" from "Unverified"
 
 ### HTTP Request
-**Note: ~~Please send the token only through using special headers: Cache-Control: no-cache** and **Pragma: no-cache**~~ 
+~~**Note: Please send the token only through using special headers: Cache-Control: no-cache** and **Pragma: no-cache**~~ 
 
 Edit: Helmet package automatically ensures this is performed on every API call.
 
