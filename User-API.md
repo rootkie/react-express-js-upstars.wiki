@@ -1,6 +1,6 @@
 # User API
 
-Users includes super admin, admin, advisors, volunteers. Basically anyone who has access to the back-end system. They are differentiated by the roles field which is returned when the user logs in. The permissions are role based and status based. A pending user technically does not have any permissions other than editing his own information and wait for approval. 
+Users includes super admin, admin, advisors, volunteers. Basically anyone who has access to the back-end system. They are differentiated by the roles field which is returned when the user logs in. The permissions are role based and status based.
 
 ```
 Change log:
@@ -9,6 +9,8 @@ Change log:
 (v0.2.0-beta)
 3. Added indexing to user name
 4. Added real-time API to searching user's name
+(v0.6.0-beta)
+5. Adapted the response to new schema designs
 ```
 
 ## User Schema
@@ -25,214 +27,224 @@ const UserSchema = new Schema({
     type: String,
     required: true
   },
-  profile: {
-    name: {
-      type: String,
-      trim: true,
-      required: true,
-      index: true
-    },
 
-    dob: {
+  name: {
+    type: String,
+    trim: true,
+    required: true,
+    index: true
+  },
+
+  dob: {
+    type: Date,
+    required: true
+  },
+
+  gender: {
+    type: String,
+    enum: ['M', 'F'],
+    required: true
+  },
+
+  nationality: {
+    type: String,
+    required: true
+  },
+
+  nric: {
+    type: String,
+    trim: true,
+    required: true
+  },
+
+  address: {
+    type: String,
+    required: true
+  },
+
+  postalCode: {
+    type: Number,
+    required: true
+  },
+
+  handphone: {
+    type: Number,
+    required: true
+  },
+
+  homephone: {
+    type: Number,
+    required: true
+  },
+
+  schoolLevel: {
+    type: String
+  },
+
+  schoolClass: {
+    type: String
+  },
+
+  fatherName: {
+    type: String
+  },
+  fatherOccupation: {
+    type: String
+  },
+  fatherEmail: {
+    type: String,
+    trim: true
+  },
+
+  motherName: {
+    type: String
+  },
+  motherOccupation: {
+    type: String
+  },
+  motherEmail: {
+    type: String,
+    trim: true
+  },
+
+  hobbies: {
+    type: String
+  },
+
+  careerGoal: {
+    type: String
+  },
+
+  formalEducation: [{
+    _id: false,
+    dateFrom: {
       type: Date,
       required: true
     },
-
-    gender: {
-      type: String,
-      enum: ['M', 'F'],
+    dateTo: {
+      type: Date,
       required: true
     },
-
-    nationality: {
+    school: {
       type: String,
       required: true
     },
-
-    nric: {
-      type: String,
-      trim: true,
-      required: true
-    },
-
-    address: {
+    highestLevel: {
       type: String,
       required: true
-    },
+    }
+  }],
 
-    postalCode: {
+  coursesSeminar: [{
+    _id: false,
+    year: {
       type: Number,
       required: true
     },
+    courseAndObjective: {
+      type: String,
+      required: true
+    }
+  }],
 
-    handphone: {
-      type: Number,
+  achievements: [{
+    _id: false,
+    dateFrom: {
+      type: Date,
       required: true
     },
-
-    homephone: {
-      type: Number,
+    dateTo: {
+      type: Date,
       required: true
     },
-
-    schoolName: {
-      type: String
-    },
-
-    schoolLevel: {
-      type: String
-    },
-
-    schoolClass: {
-      type: String
-    }
-  },
-
-  father: {
-    name: {
-      type: String
-    },
-    occupation: {
-      type: String
-    },
-    email: {
+    organisation: {
       type: String,
-      trim: true
-    }
-  },
-
-  mother: {
-    name: {
-      type: String
+      required: true
     },
-    occupation: {
-      type: String
-    },
-    email: {
+    description: {
       type: String,
-      trim: true
+      required: true
     }
+  }],
+
+  cca: [{
+    _id: false,
+    dateFrom: {
+      type: Date,
+      required: true
+    },
+    dateTo: {
+      type: Date,
+      required: true
+    },
+    organisation: {
+      type: String,
+      required: true
+    },
+    rolePosition: {
+      type: String,
+      required: true
+    }
+  }],
+
+  cip: [{
+    _id: false,
+    dateFrom: {
+      type: Date,
+      required: true
+    },
+    dateTo: {
+      type: Date,
+      required: true
+    },
+    organisation: {
+      type: String,
+      required: true
+    },
+    rolePosition: {
+      type: String,
+      required: true
+    }
+  }],
+
+  workInternExp: [{
+    _id: false,
+    dateFrom: {
+      type: Date,
+      required: true
+    },
+    dateTo: {
+      type: Date,
+      required: true
+    },
+    organisation: {
+      type: String,
+      required: true
+    },
+    rolePosition: {
+      type: String,
+      required: true
+    }
+  }],
+
+  languages: {
+    type: String
   },
 
-  misc: {
-    hobbies: { // array of hobbies
-      type: [String]
-    },
+  subjects: {
+    type: String
+  },
 
-    careerGoal: {
-      type: String
-    },
+  interests: {
+    type: String
+  },
 
-    formalEducation: [{
-      _id: false,
-      dateFrom: { // MMYYYY
-        type: Date
-      },
-      dateTo: {
-        type: Date
-      },
-      school: {
-        type: String
-      },
-      highestLevel: {
-        type: String
-      }
-    }],
+  purposeObjectives: {
+    type: String
+  },
 
-    coursesSeminar: [{
-      _id: false,
-      year: { // YYYY only
-        type: Date
-      },
-      courseAndObjective: {
-        type: String
-      }
-    }],
-
-    achievements: [{
-      _id: false,
-      dateFrom: { // MMYYYY
-        type: Date
-      },
-      dateTo: {
-        type: Date
-      },
-      organisation: {
-        type: String
-      },
-      description: {
-        type: String
-      }
-    }],
-
-    cca: [{
-      _id: false,
-      dateFrom: { // MMYYYY
-        type: Date
-      },
-      dateTo: {
-        type: Date
-      },
-      organisation: {
-        type: String
-      },
-      rolePosition: {
-        type: String
-      }
-    }],
-
-    cip: [{
-      _id: false,
-      dateFrom: { // MMYYYY
-        type: Date
-      },
-      dateTo: {
-        type: Date
-      },
-      organisation: {
-        type: String
-      },
-      rolePosition: {
-        type: String
-      }
-    }],
-
-    workInternExp: [{
-      _id: false,
-      dateFrom: { // MMYYYY
-        type: Date
-      },
-      dateTo: {
-        type: Date
-      },
-      organisation: {
-        type: String
-      },
-      rolePosition: {
-        type: String
-      }
-    }],
-
-    competence: [{
-      _id: false,
-      languages: [{
-        type: String
-      }],
-      subjects: [{
-        type: String
-      }],
-      interests: [{
-        type: String
-      }]
-    }],
-
-    purposeObjectives: {
-      type: String
-    },
-
-    developmentGoals: {
-      type: String
-    }
+  developmentGoals: {
+    type: String
   },
 
   commencementDate: {
@@ -245,9 +257,10 @@ const UserSchema = new Schema({
     required: true
   },
 
-  preferredTimeSlot: [{
-    type: String
-  }],
+  preferredTimeSlot: {
+    type: Array,
+    required: true
+  },
 
   status: {
     type: String,
@@ -258,7 +271,7 @@ const UserSchema = new Schema({
   roles: [{
     type: String,
     required: true,
-    enum: ['SuperAdmin', 'Tutor', 'Admin', 'SuperVisor', 'Mentor', 'Adhoc', 'Temporary', 'Helper']
+    enum: ['SuperAdmin', 'Tutor', 'Admin', 'SuperVisor', 'Mentor', 'Adhoc', 'Temporary']
   }],
 
   classes: [{
@@ -283,7 +296,7 @@ const UserSchema = new Schema({
 
   resetPasswordToken: {
     type: String
-  },
+  }
 
 }, {
   timestamps: true,
@@ -294,7 +307,7 @@ const UserSchema = new Schema({
 ***
 ## 1. Get all users
 
-This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`.
+This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`. For example, for non-Admins, this API only return their own personal profile. Admins and Mentors will be able to see the entire array of Users available in the system (limit to 200).
 
 ### HTTP Request
 **GET** `http://localhost:3000/api/users`
@@ -302,45 +315,19 @@ This is to display all information of users that the user has permission to view
 ### Response
 ```json
 {
-    "users":[
+    "users": [
         {
-            "profile":{
-                "name":"Admin",
-                "gender":"M",
-                "dob":"1970-01-01T00:00:00.123Z",
-                "nric":"S1102s"
-            },
-            "status":"Active",
-            "roles":[
-                "SuperAdmin"
-            ],
-            "_id":"59c65c7d860b5d3fce0096b2"
-        },
-        {
-            "profile":{
-                "name":"User1",
-                "gender":"M",
-                "dob":"1970-01-01T05:36:10.101Z",
-                "nric":"S1102s"
-            },
-            "status":"Active",
-            "roles":[
+            "_id": "5b912ba72b9ec042a58f88a4",
+            "name": "Wuying Kong",
+            "gender": "M",
+            "nric": "S923456F",
+            "dob": "2004-03-09T16:00:00.000Z",
+            "status": "Active",
+            "roles": [
+                "SuperAdmin",
+                "Admin",
                 "Tutor"
-            ],
-            "_id":"5aaa379e5cb603284762bae6"
-        },
-        {
-            "profile":{
-                "name":"User2",
-                "gender":"M",
-                "dob":"1970-01-01T05:36:10.101Z",
-                "nric":"S1102s"
-            },
-            "status":"Active",
-            "roles":[
-                "Tutor"
-            ],
-            "_id":"5aaa38555cb603284762bae7"
+            ]
         }
     ]
 }
@@ -352,7 +339,7 @@ This is to display all information of users that the user has permission to view
 This is to display the information of a single user. This is to reduce bandwidth in the case of large user base and you only need information on one user. 
 * Note, the user can have any status. 
 * Even `Deleted` or `Suspended` users' profiles can be retrieved for consideration in terms of changing Status if required. 
-* Non `Active` users are not able to log in thus unable to use this function at all. Only Admin have the ability to view profiles of `Deleted or Suspended` users.
+* Non `Active` users are not able to log in thus unable to use this function. Only Admin have the ability to view profiles of `Deleted or Suspended` users.
 * The populated classes (if any) would show the status of the class as either `Active` or `Stopped`
 
 ### HTTP Request
@@ -366,76 +353,101 @@ id        | true    | _id of the user
 ### Response
 ```json
 {
-    "user":{
-        "profile":{
-            "name":"Won Y.K.",
-            "gender":"M",
-            "nric":"S9922222D",
-            "address":"Blk 892",
-            "postalCode":730000,
-            "handphone":84241313,
-            "homephone":63326622,
-            "schoolClass":"NS 1-1",
-            "schoolLevel":"143"
-        },
-        "father":{
-
-        },
-        "mother":{
-
-        },
-        "misc":{
-            "hobbies":[
-
-            ],
-            "formalEducation":[
-
-            ],
-            "coursesSeminar":[
-
-            ],
-            "achievements":[
-
-            ],
-            "cca":[
-
-            ],
-            "cip":[
-
-            ],
-            "workInternExp":[
-
-            ],
-            "competence":[
-                {
-                    "languages":[
-                        ""
-                    ],
-                    "subjects":[
-                        ""
-                    ],
-                    "interests":[
-                        ""
-                    ]
-                }
-            ]
-        },
-        "admin":{
-        },
-        "preferredTimeSlot":[
-            "Monday 7-9.30pm",
-            "Tuesday 7-9.30pm"
+    "user": {
+        "_id": "5b9255700333773af993ae9c",
+        "name": "Mr. Cristian Bartell",
+        "gender": "M",
+        "nric": "S925556F",
+        "nationality": "singaporean",
+        "dob": "2004-03-09T16:00:00.000Z",
+        "address": "486 Schmitt Drive",
+        "postalCode": 623411,
+        "handphone": 84720133,
+        "homephone": 60437898,
+        "schoolClass": "Sec 3-4",
+        "schoolLevel": "UPStars Secondary",
+        "fatherName": "Sam Kong",
+        "fatherEmail": "samkong@upstars.com",
+        "fatherOccupation": "Manager",
+        "motherName": "Yahui Geng",
+        "motherOccupation": "Poultry cutter",
+        "motherEmail": "yahuigeng@upstars.com",
+        "hobbies": "Running. Studying",
+        "careerGoal": "Economist",
+        "formalEducation": [
+            {
+                "dateFrom": "2014-12-31T16:00:00.000Z",
+                "dateTo": "2015-12-30T16:00:00.000Z",
+                "school": "Upstars Secondary",
+                "highestLevel": "Sec 4"
+            }
         ],
-        "status":"Active",
-        "roles":[
+        "coursesSeminar": [
+            {
+                "year": 2016,
+                "courseAndObjective": "Upstars Institute"
+            }
+        ],
+        "achievements": [
+            {
+                "dateFrom": "2018-09-06T13:43:33.359Z",
+                "dateTo": "2018-09-06T13:43:33.359Z",
+                "organisation": "Upstars",
+                "description": "Great performance award"
+            }
+        ],
+        "cca": [
+            {
+                "dateFrom": "2015-01-01T16:00:00.000Z",
+                "dateTo": "2015-12-30T16:00:00.000Z",
+                "organisation": "Upstars",
+                "rolePosition": "Volunteer"
+            }
+        ],
+        "cip": [
+            {
+                "dateFrom": "2015-01-31T16:00:00.000Z",
+                "dateTo": "2018-09-06T13:45:56.027Z",
+                "organisation": "Upstars",
+                "rolePosition": "Volunteer"
+            }
+        ],
+        "workInternExp": [
+            {
+                "dateFrom": "2015-01-01T16:00:00.000Z",
+                "dateTo": "2018-09-06T13:46:12.164Z",
+                "organisation": "Upstars",
+                "rolePosition": "Volunteer"
+            }
+        ],
+        "languages": "English, Chinese",
+        "subjects": "Math, Science, English, Chinese",
+        "interests": "Everything",
+        "admin": {
+            "interviewDate": "2018-09-06T16:00:00.000Z",
+            "interviewNotes": "Great person with strong ambition",
+            "adminNotes": "Would become a great tutor. Classification: Tutor",
+            "commencementDate": "2018-09-06T16:00:00.000Z"
+        },
+        "preferredTimeSlot": [
+            "Tuesday 7-9.30pm",
+            "Wednesday 7-9.30pm"
+        ],
+        "status": "Deleted",
+        "roles": [
             "Tutor"
         ],
-        "classes":[
-
+        "classes": [
+            {
+                "_id": "5b97b8f2adfb2e018c64d372",
+                "status": "Active",
+                "className": "Upstars Class A 2018"
+            }
         ],
-        "_id":"5b1caa7a5da815767b0a6be1",
-        "exitDate":"2018-11-23T16:00:00.000Z",
-        "__v":0
+        "exitDate": "2018-12-27T16:00:00.000Z",
+        "createdAt": "2018-09-06T13:29:11.685Z",
+        "updatedAt": "2019-03-01T06:24:23.804Z",
+        "__v": 9
     }
 }
 ```
@@ -445,35 +457,87 @@ id        | true    | _id of the user
 * This endpoint allows user to edit only his/her own particulars after registration. 
 * Conversely, Admin is able to edit particulars of all the users. 
 * Note, this does not allow for status or classes to be edited. 
+* Only Admin and above are able to successfully edit the `admin` object. Even if a non-admin places it in the request body, the back-end will not ignore that field.
 
 ### Sample Input
 
 ```json
 {
-	"userId": "5a10436e2f3eac1b3868f4a9",
-	"profile": {
-		"name": "MrStudent1",
-		"nric": "T02302323A",
-		"gender": "M",
-		"dob": 02022002,
-		"nationality": "SG",
-		"address": "Blk Hwa Chong Instution",
-		"postalCode": 999999,
-		"homephone": 999999,
-		"handphone": 999999,
-		"schoolName": "HCI",
-		"schoolClass": "17S78",
-		"schoolLevel": "J3"
-	},
-	"misc": {
-		"formalEducation": {
-			"startDate": "02012006"
-		},
-		"hobbies": ["Test"],
-		"coursesSeminar": {
-			"year": "2017"
-		}
-	}
+    "userId": "5b9255700333773af993ae9c",
+    "address": "486 Schmitt Drive",
+    "postalCode": 623411,
+    "handphone": 84720133,
+    "homephone": 60437898,
+    "schoolClass": "Sec 3-4",
+    "schoolLevel": "UPStars Secondary",
+    "fatherName": "Sam Kong",
+    "fatherEmail": "samkong@upstars.com",
+    "fatherOccupation": "Manager",
+    "motherName": "Yahui Geng",
+    "motherOccupation": "Poultry cutter",
+    "motherEmail": "yahuigeng@upstars.com",
+    "hobbies": "Running. Studying",
+    "careerGoal": "Economist",
+    "formalEducation": [
+        {
+            "dateFrom": "2014-12-31T16:00:00.000Z",
+            "dateTo": "2015-12-30T16:00:00.000Z",
+            "school": "Upstars Secondary",
+            "highestLevel": "Sec 4"
+        }
+    ],
+    "coursesSeminar": [
+        {
+            "year": 2016,
+            "courseAndObjective": "Upstars Institute"
+        }
+    ],
+    "achievements": [
+        {
+            "dateFrom": "2018-09-06T13:43:33.359Z",
+            "dateTo": "2018-09-06T13:43:33.359Z",
+            "organisation": "Upstars",
+            "description": "Great performance award"
+        }
+    ],
+    "cca": [
+        {
+            "dateFrom": "2015-01-01T16:00:00.000Z",
+            "dateTo": "2015-12-30T16:00:00.000Z",
+            "organisation": "Upstars",
+            "rolePosition": "Volunteer"
+        }
+    ],
+    "cip": [
+        {
+            "dateFrom": "2015-01-31T16:00:00.000Z",
+            "dateTo": "2018-09-06T13:45:56.027Z",
+            "organisation": "Upstars",
+            "rolePosition": "Volunteer"
+        }
+    ],
+    "workInternExp": [
+        {
+            "dateFrom": "2015-01-01T16:00:00.000Z",
+            "dateTo": "2018-09-06T13:46:12.164Z",
+            "organisation": "Upstars",
+            "rolePosition": "Volunteer"
+        }
+    ],
+    "languages": "English, Chinese",
+    "subjects": "Math, Science, English, Chinese",
+    "interests": "Everything",
+    "preferredTimeSlot": [
+        "Tuesday 7-9.30pm",
+        "Wednesday 7-9.30pm"
+    ],
+    "exitDate": "2018-12-27T16:00:00.000Z",
+    "admin": {
+        "interviewDate": "2018-09-06T16:00:00.000Z",
+        "interviewNotes": "Great person with strong ambition",
+        "adminNotes": "Would become a great tutor. Classification: Tutor",
+        "commencementDate": "2018-09-06T16:00:00.000Z"
+    }
 }
 ```
 
@@ -508,20 +572,18 @@ This API allows users to delete their account in times they feel they want to ei
 ***
 ## 6. Get User based on names (Responsive - NEW)
 
-This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`. This function is **Case Insensitive**
+This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`. This function is **Case Insensitive**. Limits to 30 per search.
 
 ### HTTP Request
 **GET** `http://localhost:3000/api/usersResponsive/:name`
 
-### Response (Example name === 'a')
+### Response (Example name === 'wu')
 ```json
 {
-    "users":[
+    "users": [
         {
-            "profile":{
-                "name":"Admin"
-            },
-            "_id":"59c65c7d860b5d3fce0096b2"
+            "_id": "5b912ba72b9ec042a58f88a4",
+            "name": "Wuying Kong"
         }
     ]
 }
