@@ -4,165 +4,170 @@ Student is a separate model from the users. Students does not have access to the
 Change log:
 1. Added 2 responsive API routes for students (Active) and otherStudents (other status)
 2. Change Models to allow indexing for important details
+(v0.6.0-beta)
+3. Edited responses to match new schemas
+4. Added new API that allows Admin to add Students in the admin dashboard
 ```
 
 ## Student Schema
 
 ```javascript
 const StudentSchema = new Schema({
-  profile: {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-      index: true
-    },
-
-    icNumber: {
-      type: String,
-      unique: true,
-      required: true,
-      trim: true
-    },
-
-    dob: {
-      type: Date,
-      required: true
-    },
-
-    address: {
-      type: String,
-      required: true
-    },
-
-    gender: {
-      type: String,
-      required: true,
-      enum: ['M', 'F']
-    },
-
-    nationality: {
-      type: String,
-      required: true
-    },
-
-    classLevel: {
-      type: String,
-      required: true
-    },
-
-    schoolName: {
-      type: String,
-      required: true
-    }
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+    index: true
   },
 
-  father: {
-    name: {
-      type: String
-    },
-    icNumber: {
-      type: String,
-      trim: true
-    },
-    nationality: {
-      type: String
-    },
-    contactNumber: {
-      type: Number
-    },
-    email: {
-      type: String,
-      trim: true
-    },
-    occupation: {
-      type: String
-    },
-    income: {
-      type: Number
-    }
+  icNumber: {
+    type: String,
+    unique: true,
+    required: true,
+    trim: true
   },
 
-  mother: {
-    name: {
-      type: String
-    },
-    icNumber: {
-      type: String
-    },
-    nationality: {
-      type: String
-    },
-    contactNumber: {
-      type: Number
-    },
-    email: {
-      type: String,
-      trim: true
-    },
-    occupation: {
-      type: String
-    },
-    income: {
-      type: Number
-    }
+  dob: {
+    type: Date,
+    required: true
+  },
+
+  address: {
+    type: String,
+    required: true
+  },
+
+  gender: {
+    type: String,
+    required: true,
+    enum: ['M', 'F']
+  },
+
+  nationality: {
+    type: String,
+    required: true
+  },
+
+  classLevel: {
+    type: String,
+    required: true
+  },
+
+  schoolName: {
+    type: String,
+    required: true
+  },
+
+  fatherName: {
+    type: String
+  },
+  fatherIcNumber: {
+    type: String,
+    trim: true
+  },
+  fatherNationality: {
+    type: String
+  },
+  fatherContactNumber: {
+    type: Number
+  },
+  FatherEmail: {
+    type: String,
+    trim: true
+  },
+  fatherOccupation: {
+    type: String
+  },
+  fatherIncome: {
+    type: Number
+  },
+
+  motherName: {
+    type: String
+  },
+  motherIcNumber: {
+    type: String
+  },
+  motherNationality: {
+    type: String
+  },
+  motherContactNumber: {
+    type: Number
+  },
+  motherEmail: {
+    type: String,
+    trim: true
+  },
+  motherOccupation: {
+    type: String
+  },
+  motherIncome: {
+    type: Number
   },
 
   otherFamily: [{
     _id: false,
     name: {
-      type: String
+      type: String,
+      required: true
     },
     relationship: {
-      type: String
+      type: String,
+      required: true
     },
     age: {
-      type: Number
+      type: Number,
+      required: true
     }
   }],
 
-  misc: {
-    fas: [{
-      type: String,
-      enum: ['MOE', 'Mendaki', 'Others', 'FSC', 'None'],
-      default: ['None']
-    }],
+  fas: [{
+    type: String,
+    enum: ['MOE', 'Mendaki', 'Others', 'FSC', 'None'],
+    default: ['None']
+  }],
 
-    fsc: {
-      type: String
-    },
-
-    tuition: [{
-      type: String,
-      enum: ['CDAC', 'Mendaki', 'Private', 'None'],
-      default: ['None']
-    }],
-
-    academicInfo: [{
-      _id: false,
-      year: {
-        type: Number
-      },
-      term: {
-        type: Number
-      },
-      english: {
-        type: Number
-      },
-      math: {
-        type: Number
-      },
-      motherTongue: {
-        type: Number
-      },
-      science: {
-        type: Number
-      },
-      overall: {
-        type: Number
-      }
-    }]
+  fsc: {
+    type: String
   },
+
+  tuition: [{
+    type: String,
+    enum: ['CDAC', 'Mendaki', 'Private', 'None'],
+    default: ['None']
+  }],
+
+  academicInfo: [{
+    _id: false,
+    year: {
+      type: Number,
+      required: true
+    },
+    term: {
+      type: Number,
+      required: true
+    },
+    english: {
+      type: Number,
+      required: true
+    },
+    math: {
+      type: Number,
+      required: true
+    },
+    motherTongue: {
+      type: Number,
+      required: true
+    },
+    science: {
+      type: Number,
+      required: true
+    },
+    overall: {
+      type: Number,
+      required: true
+    }
+  }],
 
   classes: [{
     type: Schema.ObjectId,
@@ -213,33 +218,27 @@ This is to display all information of students. The students must have status `'
 ### Response
 ```json
 {
-    "students":[
+    "students": [
         {
-            "profile":{
-                "name":"seewithoutacdemicinfo",
-                "icNumber":"Certainlyafreshicnumberthatisnotduplicated",
-                "dob":"2017-07-01T16:00:00.000Z",
-                "gender":"M"
-            },
-            "_id":"597c76e16b88c64e1f01d3a6"
+            "name": "Mr A",
+            "icNumber": "T01222222H",
+            "dob": "2017-07-01T16:00:00.000Z",
+            "gender": "M",
+            "_id": "597c76e16b88c64e1f01d3a6"
         },
         {
-            "profile":{
-                "name":"final",
-                "icNumber":"finalt",
-                "dob":"2017-07-08T16:00:00.000Z",
-                "gender":"M"
-            },
-            "_id":"597ca945b1e5100a320d289f"
+            "name": "Mr B",
+            "icNumber": "S1100202D",
+            "dob": "2017-07-08T16:00:00.000Z",
+            "gender": "M",
+            "_id": "597ca945b1e5100a320d289f"
         },
         {
-            "profile":{
-                "gender":"M",
-                "dob":"2017-07-29T15:29:11.643Z",
-                "icNumber":"dankemsfjkl",
-                "name":"newdank"
-            },
-            "_id":"597ca9dfb1e5100a320d28a1"
+            "gender": "M",
+            "dob": "2017-07-29T15:29:11.643Z",
+            "icNumber": "T0322973K",
+            "name": "Mr C",
+            "_id": "597ca9dfb1e5100a320d28a1"
         }
     ]
 }
@@ -256,16 +255,14 @@ This is to display all information of students. The students must have status ot
 ### Response
 ```json
 {
-    "students":[
+    "students": [
         {
-            "profile":{
-                "name":"addNew",
-                "icNumber":"Saass22D",
-                "dob":"2018-04-02T16:00:00.000Z",
-                "gender":"F"
-            },
-            "status":"Deleted",
-            "_id":"5ac4c511bd9e68308bcabdcd"
+            "name": "Mr D",
+            "icNumber": "T03223328D",
+            "dob": "2008-04-02T16:00:00.000Z",
+            "gender": "F",
+            "status": "Deleted",
+            "_id": "5ac4c511bd9e68308bcabdcd"
         }
     ]
 }
@@ -274,7 +271,7 @@ This is to display all information of students. The students must have status ot
 ***
 ## 3. Get single student
 
-This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Regardless of status their information can be retrieved.
+This is to display the information of a single student. This is to reduce bandwidth in the case of large student base and you only need information on one student. Their information can be retrieved regardless of current status.
 
 *Note: Populated classes would show their status as either `Active` or `Stopped`. Front end should proceed and sort them individually.
 
@@ -289,78 +286,83 @@ id        | true    | _id of the student
 ### Response
 ```json
 {
-    "student":{
-        "profile":{
-            "name":"final",
-            "icNumber":"finalt",
-            "dob":"2017-07-08T16:00:00.000Z",
-            "address":"1",
-            "gender":"M",
-            "nationality":"1",
-            "classLevel":"1",
-            "schoolName":"1"
-        },
-        "father":{
-            "name":"1",
-            "icNumber":"1",
-            "nationality":"citizen",
-            "contactNumber":1,
-            "email":"1@3.2",
-            "occupation":"1",
-            "income":11
-        },
-        "mother":{
-            "name":"1",
-            "icNumber":"1",
-            "nationality":"citizen",
-            "contactNumber":1,
-            "email":"1@1.21",
-            "occupation":"1",
-            "income":1
-        },
-        "misc":{
-            "fas":[
-                "MOE",
-                "Mendaki"
-            ],
-            "tuition":[
-
-            ],
-            "academicInfo":[
-
-            ]
-        },
-        "admin":{
-
-        },
-        "classes":[
+    "student": {
+        "_id": "5b936ce7defc1a592d677008",
+        "name": "Lingxin  Long",
+        "icNumber": "T0299228D",
+        "dob": "2002-09-04T16:00:00.000Z",
+        "address": "Upstars Road 123",
+        "gender": "F",
+        "nationality": "Singaporean",
+        "classLevel": "Primary 6",
+        "schoolName": "Upstars Primary School",
+        "fatherName": "Long Lai La",
+        "fatherIcNumber": "S7382913D",
+        "fatherNationality": "citizen",
+        "fatherEmail": "longlaila@upstars.com",
+        "fatherOccupation": "Manager",
+        "fatherContactNumber": 91231234,
+        "motherName": "Foo Fa Hui",
+        "motherIcNumber": "S7892838F",
+        "motherNationality": "citizen",
+        "motherEmail": "foofahui@upstars.com",
+        "motherOccupation": "Housewife",
+        "motherContactNumber": 81231234,
+        "motherIncome": 0,
+        "fas": [
+            "MOE"
+        ],
+        "tuition": [
+            "CDAC",
+            "Mendaki",
+            "Private"
+        ],
+        "academicInfo": [
             {
-                "status":"Active",
-                "_id":"598095aa9d45460de3767106",
-                "className":"16S67: DO NOT DELETED"
+                "year": 2018,
+                "term": 3,
+                "english": 60,
+                "math": 60,
+                "motherTongue": 60,
+                "science": 60,
+                "overall": 60
             },
             {
-                "status":"Active",
-                "_id":"5981d01d23b9b068b184dd0c",
-                "className":"dabj"
-            },
-            {
-                "status":"Active",
-                "_id":"5a8539855cb603284762bae5",
-                "className":"Testsss"
-            },
-            {
-                "status":"Active",
-                "_id":"5a8538d45cb603284762bae4",
-                "className":"Hawk Coy"
+                "year": 2018,
+                "term": 2,
+                "english": 65,
+                "math": 65,
+                "motherTongue": 65,
+                "science": 65,
+                "overall": 65
             }
         ],
-        "status":"Active",
-        "otherFamily":[
-
+        "fsc": "ABC FSC",
+        "admin": {
+            "interviewNotes": "Good!",
+            "adminNotes": "Good!",
+            "interviewDate": "2018-09-08T16:00:00.000Z",
+            "commencementDate": "2018-09-08T16:00:00.000Z",
+            "exitDate": null
+        },
+        "classes": [
+            {
+                "_id": "5b97b8f2adfb2e018c64d372",
+                "status": "Active",
+                "className": "Upstars Class A 2018"
+            }
         ],
-        "_id":"597ca945b1e5100a320d289f",
-        "__v":0
+        "status": "Active",
+        "otherFamily": [
+            {
+                "name": "Long Lai Le",
+                "relationship": "Brother",
+                "age": 12
+            }
+        ],
+        "createdAt": "2018-09-08T06:32:07.641Z",
+        "updatedAt": "2019-03-01T06:24:24.519Z",
+        "__v": 5
     }
 }
 ```
@@ -378,89 +380,248 @@ This endpoint allows create student document. The default status of a student is
 The full complete student model in JSON:
 ```
 {
-	"profile": {
-		"name": "StudentWhoStudyHard",
-		"icNumber": "S9999995A",
-		"contactNumber": 123,
-		"dob": "2017-01-01T00:00:00.000Z",
-		"address": "Blk 999",
-		"gender": "F",
-		"nationality": "SG",
-		"classLevel": "P3",
-		"schoolName": "ABC"
-	},
-	"father": {
-		"name": "Father1",
-		"icNumber": "S8888888C",
-		"nationality": "SG",
-		"contactNumber": 92292292,
-		"email": "father@email.com",
-		"occupation": "Manager",
-		"income": 5500
-	},
-	"mother": {
-		"name": "Mother1",
-		"icNumber": "S2888888C",
-		"nationality": "SG",
-		"contactNumber": 93292292,
-		"email": "mother@email.com",
-		"occupation": "Housewife",
-		"income": 0
-	},
-	"otherFamily": [{
-		"name": "Sister1",
-		"relationship": "Sister",
-		"age": 12
-	}],
-	"misc": {
-		"fas": ["MOE"],
-		"tuition": ["CDAC"],
-		"academicInfo": [{
-			"year": 2016,
-			"term": 1,
-			"english": "90",
-			"math": "90",
-			"science": "90",
-			"motherTongue": "90",
-			"overall": "360"
-		}]
-		
-	},
-	"admin": {
-		"adminNotes": "Yeah, passed the interview well. Industrious, ingenious and capable student",
-		"interviewDate": "2017-01-01T00:00:00.000Z",
-		"interviewNotes": "Yeah that girl is good!",
-		"commencementDate": "2017-01-01T00:00:00.000Z",
-		"exitDate": "2017-01-01T00:00:00.000Z",
-		"exitReason": ""
-	},
-        "captchaCode": "03AJIzXZ4X_OX48vCtzimqB-yf-..."
+    "name": "Laa Huu Min",
+    "icNumber": "T0240435J",
+    "dob": "2002-04-18T16:00:00.000Z",
+    "address": "Singapore RedHill Block 377A #03-77 Lorong 7",
+    "gender": "F",
+    "nationality": "Singaporean",
+    "classLevel": "Secondary 4",
+    "schoolName": "Upstars Secondary",
+    "fatherName": "Lai Ming Yuan",
+    "fatherIcNumber": "S7571632Z",
+    "fatherNationality": "citizen",
+    "fatherContactNumber": "94623272",
+    "fatherEmail": "laimingyuan@upstars.com",
+    "fatherOccupation": "Teacher",
+    "fatherIncome": "4000",
+    "motherName": "Jin Rui Tong",
+    "motherIcNumber": "S7904993Z",
+    "motherNationality": "pr",
+    "motherContactNumber": "84722333",
+    "motherEmail": "jinruitong@upstars.com",
+    "motherOccupation": "Housewife",
+    "motherIncome": "0",
+    "otherFamily": [
+        {
+            "name": "Lai Ruu Meng",
+            "relationship": "Brother",
+            "age": "12"
+        }
+    ],
+    "fas": [
+        "FSC"
+    ],
+    "fsc": "Singapore FSC",
+    "tuition": [
+        "Private"
+    ],
+    "academicInfo": [
+        {
+            "year": "2018",
+            "term": "1",
+            "english": "78",
+            "math": "76",
+            "motherTongue": "78",
+            "science": "76",
+            "overall": "77"
+        },
+        {
+            "year": "2018",
+            "term": "2",
+            "english": "65",
+            "math": "66",
+            "motherTongue": "65",
+            "science": "66",
+            "overall": "66"
+        },
+        {
+            "year": "2018",
+            "term": "3",
+            "english": "61",
+            "math": "63",
+            "motherTongue": "63",
+            "science": "61",
+            "overall": "62"
+        }
+    ],
+    "captchaCode": "Jyun...(trunc)"
 }
 ```
- - Note: Only profile object is compulsory. The rest are optional. Admin field is only allowed (by back-end) when a token that has admin rights is provided (or simply ignored during an instance of insufficient rights)
+ - Note: Only student profile related objects are compulsory. The other fields related to family or personal achievements and results are optional. Admin field is not allowed in this non-token based API.
 
-## 5. Edit student particulars
+## 5. Add Student by SuperAdmin
+This endpoint allows create student document that has an admin field object. The default status of a student is `Active`
 
-This endpoint allows create and edit of student document.
+### HTTP Request
+**POST** `http://localhost:3000/api/admin/students`
+
+### Query Parameters
+
+The full complete student model in JSON:
+```
+{
+    "name": "Laa Huu Min",
+    "icNumber": "T0240435J",
+    "dob": "2002-04-18T16:00:00.000Z",
+    "address": "Singapore RedHill Block 377A #03-77 Lorong 7",
+    "gender": "F",
+    "nationality": "Singaporean",
+    "classLevel": "Secondary 4",
+    "schoolName": "Upstars Secondary",
+    "fatherName": "Lai Ming Yuan",
+    "fatherIcNumber": "S7571632Z",
+    "fatherNationality": "citizen",
+    "fatherContactNumber": "94623272",
+    "fatherEmail": "laimingyuan@upstars.com",
+    "fatherOccupation": "Teacher",
+    "fatherIncome": "4000",
+    "motherName": "Jin Rui Tong",
+    "motherIcNumber": "S7904993Z",
+    "motherNationality": "pr",
+    "motherContactNumber": "84722333",
+    "motherEmail": "jinruitong@upstars.com",
+    "motherOccupation": "Housewife",
+    "motherIncome": "0",
+    "otherFamily": [
+        {
+            "name": "Lai Ruu Meng",
+            "relationship": "Brother",
+            "age": "12"
+        }
+    ],
+    "fas": [
+        "FSC"
+    ],
+    "fsc": "Singapore FSC",
+    "tuition": [
+        "Private"
+    ],
+    "admin": {
+        "interviewDate": "2018-10-30T14:20:20+00:00",
+        "interviewNotes": "Great Student",
+        "commencementDate": "2018-11-03T00:00:00+00:00",
+        "adminNotes": "Will make him a model student",
+        "exitDate": "",
+        "exitReason": ""
+    },
+    "academicInfo": [
+        {
+            "year": "2018",
+            "term": "1",
+            "english": "78",
+            "math": "76",
+            "motherTongue": "78",
+            "science": "76",
+            "overall": "77"
+        },
+        {
+            "year": "2018",
+            "term": "2",
+            "english": "65",
+            "math": "66",
+            "motherTongue": "65",
+            "science": "66",
+            "overall": "66"
+        },
+        {
+            "year": "2018",
+            "term": "3",
+            "english": "61",
+            "math": "63",
+            "motherTongue": "63",
+            "science": "61",
+            "overall": "62"
+        }
+    ],
+    "captchaCode": "Jyun...(trunc)"
+}
+```
+
+## 6. Edit student particulars
+
+This endpoint allows the editing of student document.
 
 ### HTTP Request
 **PUT** `http://localhost:3000/api/students`
 
 ### Query Parameters
 
-Refer to schema above and studentId and token. It has the exact same as student creation.
+It is the exact same as student creation but without the `captchaCode` token required. In this API, the user can also edit the Student's `Status` directly. There is a need to include the `studentId` so that the backend knows which student to edit.
 
 Sample:
+```json
 {
-
-...The one in [Add student](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#query-parameters-2),
-
-status: 'Suspended'
-
+    "studentId": "5b936ce7defc1a592d677008",
+    "name": "Lingxin  Long",
+    "icNumber": "T0299228D",
+    "dob": "2002-09-04T16:00:00.000Z",
+    "address": "Upstars Road 123",
+    "gender": "F",
+    "nationality": "Singaporean",
+    "classLevel": "Primary 6",
+    "schoolName": "Upstars Primary School",
+    "fatherName": "Long Lai La",
+    "fatherIcNumber": "S7382913D",
+    "fatherNationality": "citizen",
+    "fatherEmail": "longlaila@upstars.com",
+    "fatherOccupation": "Manager",
+    "fatherContactNumber": 91231234,
+    "motherName": "Foo Fa Hui",
+    "motherIcNumber": "S7892838F",
+    "motherNationality": "citizen",
+    "motherEmail": "foofahui@upstars.com",
+    "motherOccupation": "Housewife",
+    "motherContactNumber": 81231234,
+    "motherIncome": 0,
+    "fas": [
+        "MOE"
+    ],
+    "tuition": [
+        "CDAC",
+        "Mendaki",
+        "Private"
+    ],
+    "academicInfo": [
+        {
+            "year": 2018,
+            "term": 3,
+            "english": 60,
+            "math": 60,
+            "motherTongue": 60,
+            "science": 60,
+            "overall": 60
+        },
+        {
+            "year": 2018,
+            "term": 2,
+            "english": 65,
+            "math": 65,
+            "motherTongue": 65,
+            "science": 65,
+            "overall": 65
+        }
+    ],
+    "fsc": "ABC FSC",
+    "admin": {
+        "interviewNotes": "Good!",
+        "adminNotes": "Good!",
+        "interviewDate": "2018-09-08T16:00:00.000Z",
+        "commencementDate": "2018-09-08T16:00:00.000Z",
+        "exitDate": null
+    },
+    "status": "Suspended",
+    "otherFamily": [
+        {
+            "name": "Long Lai Le",
+            "relationship": "Brother",
+            "age": 12
+        }
+    ]
 }
+```
 
-
-## 6. Delete student
+## 7. Delete student
 
 This endpoint soft removes a student model. Moreover there are a few functions to be elaborated in the deletion process wiki.
 
@@ -480,9 +641,9 @@ Sample: (JSON)
 }
 ```
 ***
-## 7. Get students (Responsive - NEW)
+## 8. Get students (Responsive - NEW)
 
-This is to display specific information of students whose name are searched in real-time. The students must have status `'Active'` and not `Deleted` or `Suspended`. This function is **Case Insensitive**.
+This is to display specific information of students whose name are searched in real-time. The students must have status `'Active'` and not `Deleted` or `Suspended`. This function is **Case Insensitive**. Limits to 30 every call.
 
 ### HTTP Request
 **GET** `http://localhost:3000/api/studentsResponsive/:name`
@@ -490,21 +651,19 @@ This is to display specific information of students whose name are searched in r
 ### Response (Example of searching name === 'se')
 ```json
 {
-    "studentsFiltered":[
+    "studentsFiltered": [
         {
-            "profile":{
-                "name":"seewithoutacdemicinfo"
-            },
-            "_id":"597c76e16b88c64e1f01d3a6"
+            "name": "seewithoutacdemicinfo",
+            "_id": "597c76e16b88c64e1f01d3a6"
         }
     ]
 }
 ```
 
 ***
-## 8. Get otherStudents (Responsive - NEW)
+## 9. Get otherStudents (Responsive - NEW)
 
-This is to display specific information of students whose name are searched in real-time. The students must have status not equal to `'Active'` such as `Deleted` or `Suspended`. This function is **Case Insensitive**.
+This is to display specific information of students whose name are searched in real-time. The students must have status not equal to `'Active'` such as `Deleted` or `Suspended`. This function is **Case Insensitive**. Limits to 30 every call.
 
 ### HTTP Request
 **GET** `http://localhost:3000/api/otherStudentsResponsive/:name`
@@ -512,12 +671,10 @@ This is to display specific information of students whose name are searched in r
 ### Response (Example of searching name === 'a')
 ```json
 {
-    "studentsFiltered":[
+    "studentsFiltered": [
         {
-            "profile":{
-                "name":"Andy Chan"
-            },
-            "_id":"5ac4c511bd9e68308bcabdcd"
+            "name": "Andy Chan",
+            "_id": "5ac4c511bd9e68308bcabdcd"
         }
     ]
 }
