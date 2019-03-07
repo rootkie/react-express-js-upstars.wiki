@@ -4,6 +4,7 @@ Change log:
 2. Added ability to view the info of one single attendance via its ID
 (v0.6.0-beta)
 3. The response aligns to the new DB schema
+4. Fixed the response to match actual API calls (including population of data) [rev 2]
 ```
 
 ## 1. Add / Edit Attendance
@@ -328,26 +329,36 @@ Sample response:
 
 ```
 {
-   "attendances":
- {
-   "date":"2017-01-01T00:00:00.000Z",
-   "hours":0,
-   "classId":"59662a143a8dff1add4e9ae1",
-   "users":[{
-   		"user": "5908abfad4d25a79a80a9c53",
-   		"status": 0
-   }, {
-   	"user": "593d30589ac96b19e0fbd6ef",
-   	"status": 0
-   }, {
-   	"user": "5961f6a81efa9f1a21fd7187",
-   	"status": 0
-   }],
-   "students":[{
-   		"student": "593ce8a63077e15bf094f0c1",
-   		"status": 0
-   }],
-   "type": "PHoliday"
-  }
- }
+    "attendances": {
+        "_id": "5b990733cef48424966ed0eb",
+        "class": {
+            "_id": "5b97b8f2adfb2e018c64d372",
+            "className": "Upstars Class A"
+        },
+        "date": "2018-09-18T16:00:00.000Z",
+        "updatedAt": "2018-09-12T12:32:22.636Z",
+        "type": "Class",
+        "students": [
+            {
+                "student": {
+                    "_id": "5b936ce7defc1a592d677008",
+                    "name": "Lingxin  Long"
+                },
+                "status": 0
+            }
+        ],
+        "users": [
+            {
+                "user": {
+                    "_id": "5b912ba72b9ec042a58f88a4",
+                    "name": "Wuying Kong"
+                },
+                "status": 1
+            }
+        ],
+        "hours": 4,
+        "__v": 0,
+        "createdAt": "2018-09-12T12:31:47.174Z"
+    }
+}
 ```
