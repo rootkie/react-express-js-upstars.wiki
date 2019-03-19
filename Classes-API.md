@@ -44,10 +44,6 @@ Change log:
     type: Schema.ObjectId,
     ref: 'User'
   }],
-  externalPersonnel: [{
-    type: Schema.ObjectId,
-    ref: 'External'
-  }],
   status: {
     type: String,
     default: 'Active',
