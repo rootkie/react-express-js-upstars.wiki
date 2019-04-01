@@ -7,7 +7,23 @@ Change log:
 (v0.6.0-beta)
 3. Edited responses to match new schemas
 4. Added new API that allows Admin to add Students in the admin dashboard
+(0.6.1-beta)
+5. Changed few schema types from `Number` to `String` to fix front-end React issues
+6. Changed allowed input fields for StudentEdit
+7. Remove the need for captchaCode for in-house student adding and editing
 ```
+
+## Content Listing
+0. [Student Schema](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#student-schema)
+1. [Get students](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#1-get-students)
+2. [Get students not covered in part 1](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#2-get-students-that-are-not-covered-in-part-1)
+3. [Get single student](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#3-get-single-student)
+4. [Add student particulars](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#4-add-student-particulars)
+5. [Add student by superAdmin](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#5-add-student-by-superadmin)
+6. [Edit student particulars](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#6-edit-student-particulars)
+7. [Delete student](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#7-delete-student)
+8. [Get students Responsive](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#8-get-students-responsive)
+9. [Get otherStudents Responsive](https://github.com/rootkie/react-express-js-upstars/wiki/Student-API#9-get-otherstudents-responsive)
 
 ## Student Schema
 
@@ -69,9 +85,9 @@ const StudentSchema = new Schema({
     type: String
   },
   fatherContactNumber: {
-    type: Number
+    type: String
   },
-  FatherEmail: {
+  fatherEmail: {
     type: String,
     trim: true
   },
@@ -79,7 +95,7 @@ const StudentSchema = new Schema({
     type: String
   },
   fatherIncome: {
-    type: Number
+    type: String
   },
 
   motherName: {
@@ -92,7 +108,7 @@ const StudentSchema = new Schema({
     type: String
   },
   motherContactNumber: {
-    type: Number
+    type: String
   },
   motherEmail: {
     type: String,
@@ -102,7 +118,7 @@ const StudentSchema = new Schema({
     type: String
   },
   motherIncome: {
-    type: Number
+    type: String
   },
 
   otherFamily: [{
@@ -533,8 +549,7 @@ The full complete student model in JSON:
             "science": "61",
             "overall": "62"
         }
-    ],
-    "captchaCode": "Jyun...(trunc)"
+    ]
 }
 ```
 
@@ -547,14 +562,16 @@ This endpoint allows the editing of student document.
 
 ### Query Parameters
 
-It is the exact same as student creation but without the `captchaCode` token required. In this API, the user can also edit the Student's `Status` directly. There is a need to include the `studentId` so that the backend knows which student to edit.
+It is similar to admin student creation. In this API, the user can also edit the Student's `Status` directly. There is a need to include the `studentId` so that the backend knows which student to edit. However, fields we deemed might cause duplicates and errors are not editable such as:
+* Student icNumber (Used for unique entries and student identification)
+
+This means that even if the field is submitted to the back-end, it will be ignored and the old value will remain.
 
 Sample:
 ```json
 {
     "studentId": "5b936ce7defc1a592d677008",
     "name": "Lingxin  Long",
-    "icNumber": "T0299228D",
     "dob": "2002-09-04T16:00:00.000Z",
     "address": "Upstars Road 123",
     "gender": "F",
@@ -641,7 +658,7 @@ Sample: (JSON)
 }
 ```
 ***
-## 8. Get students (Responsive - NEW)
+## 8. Get students (Responsive)
 
 This is to display specific information of students whose name are searched in real-time. The students must have status `'Active'` and not `Deleted` or `Suspended`. This function is **Case Insensitive**. Limits to 30 every call.
 
@@ -661,7 +678,7 @@ This is to display specific information of students whose name are searched in r
 ```
 
 ***
-## 9. Get otherStudents (Responsive - NEW)
+## 9. Get otherStudents (Responsive)
 
 This is to display specific information of students whose name are searched in real-time. The students must have status not equal to `'Active'` such as `Deleted` or `Suspended`. This function is **Case Insensitive**. Limits to 30 every call.
 
