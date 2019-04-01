@@ -12,6 +12,19 @@ Change log:
 5. x-access-tokens can only be submitted through the REQUEST headers ONLY.
 ```
 
+## Content List
+0. [Class Schema](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#class-schema)
+1. [Get all classes](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#1-get-all-classes)
+2. [Get class by Id](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#2-get-class-by-id)
+3. [Add class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#3-add-class)
+4. [Edit class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#4-edit-class)
+5. [Add Student To Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#5-add-student-to-class)
+6. [Delete Students From Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#6-delete-students-from-class)
+7. [Add Users/Tutors To Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#7-add-userstutors-to-class)
+8. [Delete Users/Tutors From Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#8-delete-userstutors-from-class)
+9. [Delete Class (Soft delete)](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#9-delete-class-soft-delete)
+10. [Cloning of Class](https://github.com/rootkie/react-express-js-upstars/wiki/Classes-API#10-cloning-of-class)
+
 ## Class Schema
 ```javascript
   className: {
@@ -297,5 +310,5 @@ There are only soft delete function. This function allows for mass deletion of c
 ### Request API
 **DELETE** `http://localhost:3000/api/class`
 
-## 10 Cloning of Class
+## 10. Cloning of Class
 Refer to the Wiki on [Admin Related APIs #6](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#6-clone-a-class)
