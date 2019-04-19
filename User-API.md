@@ -11,7 +11,18 @@ Change log:
 4. Added real-time API to searching user's name
 (v0.6.0-beta)
 5. Adapted the response to new schema designs
+(v0.6.1-beta)
+6. Added more details and restrictions to User Edit function
 ```
+
+## Content List
+0. [User Schema](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#user-schema)
+1. [Get all users](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#1-get-all-users)
+2. [Get single user](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#2-get-single-user)
+3. [Edit user particulars](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#3-edit-user-particulars)
+4. [Change password](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#4-change-password)
+5. [Delete users' own account](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#5-delete-users-own-personal-account)
+6. [Get users based on name - RESPONSIVE](https://github.com/rootkie/react-express-js-upstars/wiki/User-API#6-get-user-based-on-names-responsive)
 
 ## User Schema
 ```javascript
@@ -456,8 +467,13 @@ id        | true    | _id of the user
 
 * This endpoint allows user to edit only his/her own particulars after registration. 
 * Conversely, Admin is able to edit particulars of all the users. 
-* Note, this does not allow for status or classes to be edited. 
-* Only Admin and above are able to successfully edit the `admin` object. Even if a non-admin places it in the request body, the back-end will not ignore that field.
+* This does not allow for the following fields to be edited, subjected to change:
+```
+1. Status
+2. Classes
+3. Name, NRIC, Gender, DOB
+``` 
+* Only Admin and above are able to successfully edit the `admin` object. Even if a non-admin places it in the request body, the back-end will ignore that field.
 
 ### Sample Input
 
@@ -570,7 +586,7 @@ This API allows users to delete their account in times they feel they want to ei
 }
 ```
 ***
-## 6. Get User based on names (Responsive - NEW)
+## 6. Get User based on names (Responsive)
 
 This is to display all information of users that the user has permission to view. Note, the users displayed will only be users whose status is `Active`. This function is **Case Insensitive**. Limits to 30 per search.
 
