@@ -14,11 +14,19 @@ Change log:
 6. Aligns to new Schemas. The response will differ from older patch.
 ```
 
+## Content List
+1. [Change user status and roles](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#1-change-user-status-and-roles)
+2. [Show all pending users (who have just signed up and confirmed their email)](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#2-show-all-pending-users-who-have-just-signed-up-and-confirmed-their-email)
+3. [Get Suspended and Deleted users](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#3-get-suspended-and-deleted-users)
+4. [Mass deletion of users](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#4-mass-deletion-of-users)
+5. [Get All Users based on name search (Responsive)](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#5-get-all-users-based-on-name-search-responsive)
+6. [Clone a Class](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#6-clone-a-class)
+
 ## 1. Change user status and roles
 
-1. This endpoint allows the admin to change the status of a user _(E.g from Pending to Active and vice versa)_ and set their roles as [Superadmin, Admin, Mentor, Supervisor, Volunteer, Adhoc, Temporary].
+1. This endpoint allows the admin to change the status of a user _(E.g from Pending to Active and vice versa)_ and set their roles as [SuperAdmin, Admin, Mentor, Supervisor, Volunteer, Adhoc, Temporary].
 
-2. API could permit one to change User Status to and fro `Suspended` and `Deleted`. For mass deletion for spring cleaning, please use the [DELETE API](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API/_edit#mass-deletion-of-users). This API is available as a tick and delete option on the **volunteer view page** of the admin panel.
+2. API could permit one to change User Status to and fro `Suspended` and `Deleted`. For mass deletion during spring cleaning, please use the [DELETE API](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#4-mass-deletion-of-users). This API is available as a tick and delete option on the **volunteer view page** of the admin panel.
 
 3. It is to note that similar to volunteer delete, **all status other than Active** will remove the volunteer's name from all classes. However, under the _Profile_ page, he still has that classID as a record, allowing him to be **automatically re-added when the status changes back to Active**.
 
@@ -71,7 +79,7 @@ This 2 endpoints retrieve the suspended and deleted users list for admin to perf
 * Deleted: **GET**`http://localhost:3000/api/admin/deleted`
 
 ### Response
-The response are similar to the API used to retrieve [pending users](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API/_edit#show-all-pending-users-who-have-just-signed-up).
+The response are similar to the API used to retrieve [pending users](https://github.com/rootkie/react-express-js-upstars/wiki/Admin-API#2-show-all-pending-users-who-have-just-signed-up-and-confirmed-their-email).
 
 ***
 ##  4. Mass deletion of users
@@ -85,7 +93,7 @@ The superAdmin might want to perform a large deletion.
 }
 ```
 
-The response would tell you the number that is successfully deleted. If a deletion request is sent to an already "deleted" user, the next request would have a response that the user requested does not exist.
+The response would tell you the number that is successfully deleted. If a deletion request is sent to an already "deleted" user, there will be a response that the user does not exist.
 
 ***
 ## 5. Get All Users based on name search (Responsive)
