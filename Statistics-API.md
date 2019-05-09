@@ -2,9 +2,12 @@ The endpoints here are available to all Users to have nice Stats in the Home pag
 
 ```
 Change log:
-(o.5.0-beta)
+(0.5.0-beta)
 1. Added an overall stats counter that is basic and useful
 ```
+
+## Content Page
+1. [Retrieve overall Stats](https://github.com/rootkie/react-express-js-upstars/wiki/Statistics-API#1-retrieve-overall-stats)
 
 ## 1. Retrieve overall Stats
 
