@@ -6,8 +6,17 @@ Change log:
 3. The response aligns to the new DB schema
 4. Fixed the response to match actual API calls (including population of data) [rev 2]
 ```
+## Content List
+1. [Add / Edit Attendance](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#1-add--edit-attendance)
+2. [Delete Attendance](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#2-delete-attendance)
+3. [Get Attendance for ADMIN and SUPERADMIN](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#3-get-attendance-for-admin-and-superadmin)
+4. [GET a User's or Student's attendance](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#4-get-a-users-or-students-attendance)
+5. [Get Class Attendance summary](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#5-get-class-attendance-summary)
+6. [Get All Class Attendance summary](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#6-get-all-class-attendance-summary)
+7. [View a single attendance information](https://github.com/rootkie/react-express-js-upstars/wiki/Attendance#7-view-a-single-attendance-information)
 
 ## 1. Add / Edit Attendance
+The API receives the info in req.body and returns the attendance ID if the add or edit is successful.
 
 API: **POST** `http://localhost:3000/api/attendance`
 
@@ -160,21 +169,21 @@ The same goes for students
 
 ***
 ## 5. Get Class Attendance summary
-API: GET `http://localhost:3000/api/attendance/:classId/summary`
+API: **GET** `http://localhost:3000/api/attendance/:classId/summary`
 
 ### Query Params
 Parameter | Required | Description
 --------- | ------- | -----------
 classId   | true    | A specific class to search
 
-While the data might seem weird, it will be explained on how the data is exactly used.
+While the data might seem weird, the wiki will explain how the data is exactly used.
 
 * Firstly, it consists of the necessary statistics for the entire class, like the number of tutors and students as well as the student-tutor ratio.
-* Next, the compiledStudent and compiledUser attendance are in the format of arrays of JSON. Each object contains the name, id, the individual attendance statistics like number of classes attended and percentage etc.
-* The details segment contains an array for all users and students. In this case is 6 since there are a total of 6 sessions held by that class. Regardless if one is part of that class or not, if they have some sort of attendance with it, even if it is just for 1 session, their details array will have length of 6.
-* Take the example of User1 below. The first 5 are numbers which denotes if he is absent or present. The last entry is a dash (-) symbolises that he is no longer in that class and thus having a dash. People who are added late would also see dashes in the earlier dates since one is not a class member at that time.
+* Next, the compiledStudent and compiledUser attendance are in the format of JSON array. Each object (in the array) contains the name, _id and individual statistics such as number of classes attended and percentage etc.
+* The details array will be present for every tutor and student. Refer to the sample response, the array length is 6 since there are a total of 6 sessions held by that class. Regardless if one is part of that class or not, if one has some any attendance in the class, regardless of number, their details array will have a length of 6.
+* Using User1 example below: The first 5 are numbers which denote if he is absent or present. The last entry is a dash (-), symbolising that he is no longer in that class (removed / exited). People who are added late would also see dashes in the earlier dates since they are not a class member during those dates.
 * This format allows for easy sorting and eventually export to csv (future feature)
-* The last is attendanceDates, a compilation of all dates that the class took attendance. The dates are to be used as the headers of the table. The details of any user / tutor would contain the status corresponding to that date, placed at the body.
+* Lastly attendanceDates, a compilation of all dates that the class took attendance. The dates are to be used as the headers of the table. The details of any user / tutor would contain the status corresponding to that date, placed at the table body.
 ***
 Sample response:
 ```
